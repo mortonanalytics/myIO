@@ -145,6 +145,15 @@ test("the 2D scale bar stays readable on a dark chart background", async ({ page
   await expect(scale).toBeVisible();
   const ink = await scale.evaluate((el) => { const s = getComputedStyle(el); return [s.color, s.borderLeftColor, s.borderBottomColor]; });
   expect(ink).toEqual(["rgb(243, 244, 246)", "rgb(243, 244, 246)", "rgb(243, 244, 246)"]);
+  // The phone's path and the slider's focus ring take the same light ink (#215).
+  const canvas = page.locator("canvas.myIO-pointcloud-canvas");
+  await expect(canvas).toHaveAttribute("data-phone-path", "1");
+  await expect(canvas).toHaveAttribute("data-phone-path-ink", "#f3f4f6");
+  await page.getByRole("slider", { name: "Position along the walk" }).fill("0.25");
+  const focus = page.locator(".myIO-pc-focus");
+  await expect(focus).toBeVisible();
+  const ring = await focus.evaluate((el) => getComputedStyle(el).boxShadow);
+  expect(ring).toContain("rgb(243, 244, 246)");
 });
 
 test("the 2D Select tool sends the keys inside its rectangle", async ({ page }) => {

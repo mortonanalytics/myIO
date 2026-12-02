@@ -1,6 +1,14 @@
-# myIO (development version)
+# myIO 1.5.0
 
 ## New features
+
+* New `field` chart type plays back player tracking data on a pitch. Map
+  `x_var`, `y_var`, `time` (numeric seconds) and `entity`, and optionally
+  `team`, `label` and `kind`; `options$pitchLength` and `options$pitchWidth`
+  default to 105 and 68 meters, and `options$events` marks events on the
+  timeline. `options$overlays = list(shape = TRUE, separation = TRUE)` adds the
+  team width-by-depth box and the selected player's nearest-opponent line with
+  a metrics panel; both are off by default (#169).
 
 * The `pointcloud` viewer (`mydar_cloud_view()`) has the myDAR app's slider
   along the walk when the walk has a track. In 3D it turns the view about
@@ -77,6 +85,16 @@
 
 ## Bug fixes
 
+* `read_mydar_points()` and `read_mydar_walk()` return points sorted by x, y
+  and z, so the rows, the `max_points` thinning and `point_id` no longer depend
+  on the order the writer stored them in (rlas 1.10 writes COPC files in octree
+  order). `point_id` is now the row in that sorted cloud, and the bundled
+  `mydar_iphone_walk` points are in the same order (#219).
+
+* In the `pointcloud` 2D plan, the phone's path and the slider's focus ring
+  take the scale bar's ink, whichever of dark or light contrasts with
+  `--chart-bg`, so they stay visible on a dark background (#215).
+
 * Hover no longer throws `HTMLWidgets is not defined` outside R htmlwidgets
   hosts (pymyIO's anywidget and standalone pages). The Shiny rollover and
   slider checks now test for the global first, so donut and treemap tooltips
@@ -144,6 +162,13 @@
   (data frame and Arrow) and `DBIConnection` sources are supported; a DBI
   connection stays open when the session ends, because the app owns it. File
   path and URL sources still need the `"wasm"` engine.
+
+## Other changes
+
+* Morton Analytics LLC is listed in `Authors@R` as copyright holder and
+  funder, in place of Ryan Morton as copyright holder.
+
+* The bundled engine is rebuilt against alasql 4.23.1.
 
 # myIO 1.4.0
 
