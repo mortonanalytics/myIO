@@ -66,8 +66,8 @@ averaged down by the smallest whole factor that fits.}
 \value{
 \code{read_mydar_walk()} returns a \code{mydar_walk} list with
   \describe{
-    \item{points}{One row per kept point: \code{point_id} (row in the file),
-      \code{x}, \code{y}, \code{z}, \code{class} (LAS code),
+    \item{points}{One row per kept point: \code{point_id} (row in the
+      cloud sorted by x, y and z), \code{x}, \code{y}, \code{z}, \code{class} (LAS code),
       \code{class_name}, \code{sigma_m} (the file's per-point 1-sigma, per
       axis, in meters), \code{source} (\code{"LiDAR"} or
       \code{"camera"}) and, when the cloud is colored, \code{r}, \code{g},

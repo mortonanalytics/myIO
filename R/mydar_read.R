@@ -33,8 +33,8 @@
 #'
 #' @return \code{read_mydar_walk()} returns a \code{mydar_walk} list with
 #'   \describe{
-#'     \item{points}{One row per kept point: \code{point_id} (row in the file),
-#'       \code{x}, \code{y}, \code{z}, \code{class} (LAS code),
+#'     \item{points}{One row per kept point: \code{point_id} (row in the
+#'       cloud sorted by x, y and z), \code{x}, \code{y}, \code{z}, \code{class} (LAS code),
 #'       \code{class_name}, \code{sigma_m} (the file's per-point 1-sigma, per
 #'       axis, in meters), \code{source} (\code{"LiDAR"} or
 #'       \code{"camera"}) and, when the cloud is colored, \code{r}, \code{g},
@@ -153,6 +153,10 @@ read_mydar_points <- function(path, max_points = 20000) {
          paste(missing, collapse = " and "), "; is it a myDAR walk cloud?", call. = FALSE)
   }
 
+  # File order depends on the writer (COPC stores points in octree order), so
+  # sort by x, y, z first: the rows, the thinning and point_id do not change
+  # when the same cloud is written another way.
+  las <- las[order(las$X, las$Y, las$Z), ]
   n <- nrow(las)
   keep <- if (n > max_points) unique(round(seq(1, n, length.out = max_points))) else seq_len(n)
   class_code <- as.integer(las$Classification[keep])
