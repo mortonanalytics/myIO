@@ -35,23 +35,47 @@
 
 <div id="myio--interactive-d3js-visualization-library-for-r" class="section level1">
 
+<p><code>AGENTS.md</code> is a symlink to this file; keep one copy of the guidance here.</p>
 <div class="section level2">
-<h2 id="portfolio-context">Portfolio Context<a class="anchor" aria-label="anchor" href="#portfolio-context"></a></h2>
-<ul><li>
-<strong>Role:</strong> OSS engineering infrastructure (part of the IONe + myIO stack) that de-risks Morton Analytics’ products (GroundPulse, TerraYield, IONe). Not a standalone product or GTM tool.</li>
-<li>
-<strong>Target:</strong> Data scientists working in R who need best-in-class interactive web visualizations. 37 chart types with composable statistical transforms.</li>
-<li>
-<strong>Website presence:</strong> Demo gallery + package docs live at morton-analytics.com/myio/ (reverse-proxied from droplet).</li>
-<li>
-<strong>Related:</strong> See <code>../morton-command-center/market-research/brand-strategy.md</code> for brand context</li>
+<h2 id="portfolio-context">Portfolio context<a class="anchor" aria-label="anchor" href="#portfolio-context"></a></h2>
+<ul><li>OSS engineering infrastructure that de-risks Morton Analytics’ products. Not a standalone product or GTM tool.</li>
+<li>Target: R data scientists who need interactive web visualizations.</li>
+<li>Demo gallery and package docs: morton-analytics.com/myio/ (reverse-proxied from the droplet).</li>
+<li>Brand context: <code>../morton-command-center/market-research/brand-strategy.md</code>.</li>
 </ul></div>
 <div class="section level2">
-<h2 id="versioning--compatibility">Versioning &amp; Compatibility<a class="anchor" aria-label="anchor" href="#versioning--compatibility"></a></h2>
-<ul><li>myIO follows <strong>strict semver</strong>. Breaking changes are permitted only at major version bumps and should be minimized even then.</li>
-<li>All minor and patch releases (e.g., v1.2.0) <strong>must</strong> be fully backward compatible.</li>
-<li>Deprecations follow a <strong>~2-year sunset</strong>: introduce a deprecation warning in version N, remove no sooner than 2 years later at the next major version.</li>
-<li>See <code>docs/versioning-policy.md</code> for full policy details.</li>
+<h2 id="this-repo-owns-the-engine">This repo owns the engine<a class="anchor" aria-label="anchor" href="#this-repo-owns-the-engine"></a></h2>
+<p>The d3 engine source is <code>inst/htmlwidgets/myIO/src/</code>. <code>npm run build</code> (esbuild) bundles it into <code>inst/htmlwidgets/myIO/myIOapi.js</code>; never hand-edit the bundle, and commit the rebuilt bundle with the source change (CI fails if they differ). <code>style.css</code> sits beside it.</p>
+<p>pymyIO (<code>../pymyIO</code>, <code>mortonanalytics/pymyIO</code>) vendors this repo as a submodule at <code>vendor/myIO/</code> and symlinks <code>myIOapi.js</code> and <code>style.css</code>, so every JS/CSS change here changes both packages’ runtime.</p>
+<ol style="list-style-type: decimal"><li>
+<strong>Breaking JS changes need a paired pymyIO update.</strong> Renaming, removing, or changing the contract of a config key, layer option, event name, or traitlet in the engine means updating pymyIO’s Python builder in lockstep: ship here, then immediately open a pymyIO PR that bumps the submodule; or stage both before either lands.</li>
+<li>
+<strong>Additive changes</strong> (new chart types, optional kwargs, event channels): note them in the commit message so pymyIO surfaces them on the next bump.</li>
+<li>
+<strong>CRAN comes first.</strong> <code>main</code> is the CRAN submission target. Before deleting engine code for a CRAN NOTE, grep <code>../pymyIO/src/</code> for uses.</li>
+<li>
+<strong>Strict semver covers the engine</strong> (<code>docs/versioning-policy.md</code>; 2-year deprecation sunset tracked in <code>inst/deprecation-schedule.csv</code>). A breaking JS change is a major bump for both R and Python consumers.</li>
+</ol><p>Before any engine change, answer in one sentence: “Is this change visible to a Python consumer?” If yes, say so in the PR description. Open pymyIO bumps: <code>gh issue list --repo mortonanalytics/pymyIO --label engine-bump-pending</code>.</p>
+</div>
+<div class="section level2">
+<h2 id="cross-repo-sync">Cross-repo sync<a class="anchor" aria-label="anchor" href="#cross-repo-sync"></a></h2>
+<ul><li>
+<code>.github/workflows/engine-bump-notify.yaml</code> opens a tracking issue in pymyIO on every push to <code>main</code> touching <code>inst/htmlwidgets/myIO/**</code> (needs secret <code>PYMYIO_SYNC_TOKEN</code>; no-ops without it). Put <code>[engine-breaking]</code> or <code>[engine-additive]</code> in the commit subject to classify it; default is additive.</li>
+<li>pymyIO’s <code>engine-bump-close.yaml</code> closes those issues once its submodule includes the SHA.</li>
+</ul></div>
+<div class="section level2">
+<h2 id="commands">Commands<a class="anchor" aria-label="anchor" href="#commands"></a></h2>
+<ul><li>JS: <code>npm ci</code>, <code>npm run build</code>, <code>npm test</code> (vitest), <code>npm run test:playwright</code>.</li>
+<li>R: <code>R CMD check --as-cran</code> (0 errors, 0 warnings). CRAN flow: <code>/cran-check</code> → <code>/cran-review</code> → <code>/cran-submit</code>.</li>
+</ul></div>
+<div class="section level2">
+<h2 id="automation">Automation<a class="anchor" aria-label="anchor" href="#automation"></a></h2>
+<ul><li>Backlog: one issue per run, <code>backlog-ready</code> from Ryan or from <code>idea-scout</code>’s four-bar check, <code>main</code> not red, no open <code>automation-pr</code>, isolated worktree. Stop before version bump, release, publication, or CRAN.</li>
+<li>
+<code>main</code> has no branch protection, so <code>gh pr merge --auto</code> merges at once, before CI. Never arm it here.</li>
+<li>Hold labels (<code>deferred</code>, <code>needs-human-auth</code>, <code>blocked-on-infra</code>) are Ryan’s to apply.</li>
+<li>Change only what the issue names, by a measured step; never swing to the opposite extreme. Chart defaults and visual output Ryan approved stay as they are; fix defects at their cause.</li>
+<li>Commit by explicit paths, never <code>git add -A</code>. Run local gates first and push once.</li>
 </ul></div>
 </div>
 
