@@ -19,6 +19,15 @@
 - **Andrey Gershun**. Copyright holder.  
   AlaSQL library
 
+- **Mikola Lysenko**. Copyright holder.  
+  regl library
+
+- **Fritz Lekschas**. Copyright holder.  
+  regl-scatterplot library
+
+- **The Apache Software Foundation**. Copyright holder.  
+  Apache Arrow JavaScript library
+
 ## Citation
 
 Source:
