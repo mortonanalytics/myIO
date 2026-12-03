@@ -1,0 +1,2970 @@
+[
+ {
+  "type": "area",
+  "key": "area_1000",
+  "init": {
+   "settleMs": 1001,
+   "frames": 62,
+   "attr": 675,
+   "add": 130,
+   "rem": 32,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 991,
+   "frames": 61,
+   "attr": 1141,
+   "add": 35,
+   "rem": 30,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1006,
+   "frames": 61,
+   "attr": 443,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1104,
+   "frames": 60,
+   "attr": 1755,
+   "add": 27,
+   "rem": 27,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 368,
+   "add": 72,
+   "rem": 13,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -9,
+   "frames": 1,
+   "attr": 551,
+   "add": 130,
+   "rem": 32,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": 0,
+   "frames": 1,
+   "attr": 104,
+   "add": 35,
+   "rem": 30,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "bar",
+  "key": "bar_100",
+  "init": {
+   "settleMs": 2965,
+   "frames": 179,
+   "attr": 15849,
+   "add": 664,
+   "rem": 118,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 2975,
+   "frames": 179,
+   "attr": 9781,
+   "add": 130,
+   "rem": 121,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 992,
+   "frames": 61,
+   "attr": 1032,
+   "add": 127,
+   "rem": 122,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 3094,
+   "frames": 180,
+   "attr": 19769,
+   "add": 127,
+   "rem": 122,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 2977,
+   "frames": 180,
+   "attr": 14879,
+   "add": 562,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -10,
+   "frames": 1,
+   "attr": 3847,
+   "add": 664,
+   "rem": 118,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 703,
+   "add": 130,
+   "rem": 121,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "beeswarm",
+  "key": "beeswarm_1000",
+  "init": {
+   "settleMs": 988,
+   "frames": 60,
+   "attr": 71500,
+   "add": 1109,
+   "rem": 22,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1003,
+   "frames": 61,
+   "attr": 3185,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 990,
+   "frames": 61,
+   "attr": 3187,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1109,
+   "frames": 61,
+   "attr": 114947,
+   "add": 22,
+   "rem": 23,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 997,
+   "frames": 61,
+   "attr": 71229,
+   "add": 1067,
+   "rem": 11,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -4,
+   "frames": 2,
+   "attr": 10500,
+   "add": 1109,
+   "rem": 22,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 3065,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "boxplot",
+  "key": "boxplot_1000",
+  "init": {
+   "settleMs": 2999,
+   "frames": 181,
+   "attr": 2931,
+   "add": 92,
+   "rem": 15,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 5,
+   "settleMs": 1004,
+   "frames": 62,
+   "attr": 3183,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1006,
+   "frames": 62,
+   "attr": 455,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1107,
+   "frames": 61,
+   "attr": 4061,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 2999,
+   "frames": 180,
+   "attr": 2833,
+   "add": 83,
+   "rem": 13,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -13,
+   "frames": 1,
+   "attr": 576,
+   "add": 92,
+   "rem": 15,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 5,
+   "settleMs": 0,
+   "frames": 1,
+   "attr": 133,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "bump",
+  "key": "bump_1000",
+  "init": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 4506,
+   "add": 207,
+   "rem": 26,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 6,
+   "settleMs": 1001,
+   "frames": 62,
+   "attr": 4335,
+   "add": 72,
+   "rem": 24,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 725,
+   "add": 69,
+   "rem": 22,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1103,
+   "frames": 60,
+   "attr": 4827,
+   "add": 69,
+   "rem": 22,
+   "timedOut": false
+  },
+  "legendInline": true,
+  "legendOff": {
+   "settleMs": 999,
+   "frames": 60,
+   "attr": 1193,
+   "add": 69,
+   "rem": 23,
+   "timedOut": false
+  },
+  "legendOn": {
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 1826,
+   "add": 79,
+   "rem": 22,
+   "timedOut": false
+  },
+  "shinyRerender": {
+   "settleMs": 1000,
+   "frames": 60,
+   "attr": 4323,
+   "add": 179,
+   "rem": 13,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -9,
+   "frames": 1,
+   "attr": 1212,
+   "add": 207,
+   "rem": 26,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 6,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 431,
+   "add": 72,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 331,
+   "add": 69,
+   "rem": 23,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "calendarHeatmap",
+  "key": "calendarHeatmap_1000",
+  "init": {
+   "settleMs": 982,
+   "frames": 61,
+   "attr": 26040,
+   "add": 410,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 21853,
+   "add": 17,
+   "rem": 16,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 29,
+   "add": 17,
+   "rem": 16,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1108,
+   "frames": 61,
+   "attr": 85744,
+   "add": 17,
+   "rem": 16,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1007,
+   "frames": 61,
+   "attr": 26748,
+   "add": 410,
+   "rem": 5,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -14,
+   "frames": 2,
+   "attr": 4140,
+   "add": 410,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 381,
+   "add": 17,
+   "rem": 16,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "candlestick",
+  "key": "candlestick_1000",
+  "init": {
+   "settleMs": 964,
+   "frames": 60,
+   "attr": 325471,
+   "add": 3105,
+   "rem": 23,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 977,
+   "frames": 61,
+   "attr": 239892,
+   "add": 41,
+   "rem": 26,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 986,
+   "frames": 61,
+   "attr": 3489,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1120,
+   "frames": 62,
+   "attr": 190808,
+   "add": 27,
+   "rem": 27,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 974,
+   "frames": 60,
+   "attr": 325239,
+   "add": 3074,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -11,
+   "frames": 1,
+   "attr": 25471,
+   "add": 3105,
+   "rem": 23,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -9,
+   "frames": 2,
+   "attr": 6972,
+   "add": 41,
+   "rem": 26,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "comparison",
+  "key": "comparison_1000",
+  "init": {
+   "settleMs": 2999,
+   "frames": 181,
+   "attr": 5555,
+   "add": 128,
+   "rem": 24,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 6,
+   "settleMs": 1008,
+   "frames": 62,
+   "attr": 6177,
+   "add": 30,
+   "rem": 24,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1008,
+   "frames": 62,
+   "attr": 521,
+   "add": 27,
+   "rem": 22,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1109,
+   "frames": 61,
+   "attr": 4995,
+   "add": 27,
+   "rem": 22,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 3012,
+   "frames": 182,
+   "attr": 5466,
+   "add": 104,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -13,
+   "frames": 1,
+   "attr": 699,
+   "add": 128,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 6,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 199,
+   "add": 30,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "donut",
+  "key": "donut_1000",
+  "init": {
+   "settleMs": 982,
+   "frames": 61,
+   "attr": 1172,
+   "add": 71,
+   "rem": 4,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 720,
+   "add": 49,
+   "rem": 6,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 720,
+   "add": 49,
+   "rem": 6,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1105,
+   "frames": 61,
+   "attr": 726,
+   "add": 49,
+   "rem": 6,
+   "timedOut": false
+  },
+  "legendInline": true,
+  "legendOff": {
+   "settleMs": 1006,
+   "frames": 62,
+   "attr": 628,
+   "add": 24,
+   "rem": 6,
+   "timedOut": false
+  },
+  "legendOn": {
+   "settleMs": 1005,
+   "frames": 61,
+   "attr": 764,
+   "add": 29,
+   "rem": 4,
+   "timedOut": false
+  },
+  "shinyRerender": {
+   "settleMs": 1005,
+   "frames": 61,
+   "attr": 1165,
+   "add": 71,
+   "rem": 9,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -17,
+   "frames": 1,
+   "attr": 272,
+   "add": 71,
+   "rem": 4,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 171,
+   "add": 49,
+   "rem": 6,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 79,
+   "add": 24,
+   "rem": 6,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "dumbbell",
+  "key": "dumbbell_100",
+  "init": {
+   "settleMs": 1001,
+   "frames": 61,
+   "attr": 48628,
+   "add": 858,
+   "rem": 115,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1003,
+   "frames": 62,
+   "attr": 26147,
+   "add": 127,
+   "rem": 118,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1006,
+   "frames": 62,
+   "attr": 1339,
+   "add": 124,
+   "rem": 119,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1107,
+   "frames": 60,
+   "attr": 32721,
+   "add": 124,
+   "rem": 119,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1007,
+   "frames": 62,
+   "attr": 48363,
+   "add": 757,
+   "rem": 17,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 5928,
+   "add": 858,
+   "rem": 115,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 1259,
+   "add": 127,
+   "rem": 118,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "field",
+  "key": "field_1000",
+  "init": {
+   "settleMs": -15,
+   "frames": 1,
+   "attr": 509,
+   "add": 295,
+   "rem": 2,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 444,
+   "add": 283,
+   "rem": 4,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 444,
+   "add": 283,
+   "rem": 4,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 102,
+   "frames": 1,
+   "attr": 26,
+   "add": 2,
+   "rem": 1,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 487,
+   "add": 295,
+   "rem": 8,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -19,
+   "frames": 1,
+   "attr": 509,
+   "add": 295,
+   "rem": 2,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 444,
+   "add": 283,
+   "rem": 4,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "funnel",
+  "key": "funnel_1000",
+  "init": {
+   "settleMs": 983,
+   "frames": 61,
+   "attr": 662,
+   "add": 43,
+   "rem": 4,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1004,
+   "frames": 62,
+   "attr": 301,
+   "add": 10,
+   "rem": 9,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 0,
+   "frames": 1,
+   "attr": 53,
+   "add": 10,
+   "rem": 9,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1116,
+   "frames": 62,
+   "attr": 551,
+   "add": 10,
+   "rem": 9,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1010,
+   "frames": 61,
+   "attr": 648,
+   "add": 43,
+   "rem": 9,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -17,
+   "frames": 1,
+   "attr": 182,
+   "add": 43,
+   "rem": 4,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": 0,
+   "frames": 1,
+   "attr": 57,
+   "add": 10,
+   "rem": 9,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "gauge",
+  "key": "gauge_1000",
+  "init": {
+   "settleMs": 983,
+   "frames": 61,
+   "attr": 499,
+   "add": 26,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 236,
+   "add": 6,
+   "rem": 5,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1014,
+   "frames": 62,
+   "attr": 239,
+   "add": 6,
+   "rem": 5,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1103,
+   "frames": 61,
+   "attr": 245,
+   "add": 6,
+   "rem": 5,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1002,
+   "frames": 61,
+   "attr": 483,
+   "add": 26,
+   "rem": 5,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -18,
+   "frames": 1,
+   "attr": 139,
+   "add": 26,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 56,
+   "add": 6,
+   "rem": 5,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "groupedBar",
+  "key": "groupedBar_100",
+  "init": {
+   "settleMs": 1024,
+   "frames": 62,
+   "attr": 45164,
+   "add": 910,
+   "rem": 136,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 1042,
+   "frames": 63,
+   "attr": 42052,
+   "add": 176,
+   "rem": 143,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 3778,
+   "add": 173,
+   "rem": 144,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1156,
+   "frames": 64,
+   "attr": 29543,
+   "add": 173,
+   "rem": 144,
+   "timedOut": false
+  },
+  "legendInline": true,
+  "legendOff": {
+   "settleMs": 1022,
+   "frames": 62,
+   "attr": 46485,
+   "add": 165,
+   "rem": 138,
+   "timedOut": false
+  },
+  "legendOn": {
+   "settleMs": 1043,
+   "frames": 64,
+   "attr": 60881,
+   "add": 274,
+   "rem": 144,
+   "timedOut": false
+  },
+  "shinyRerender": {
+   "settleMs": 1031,
+   "frames": 63,
+   "attr": 44198,
+   "add": 811,
+   "rem": 40,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -3,
+   "frames": 1,
+   "attr": 7581,
+   "add": 910,
+   "rem": 136,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 3717,
+   "add": 176,
+   "rem": 143,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 2775,
+   "add": 165,
+   "rem": 138,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "heatmap",
+  "key": "heatmap_1000",
+  "init": {
+   "settleMs": 985,
+   "frames": 61,
+   "attr": 71644,
+   "add": 1355,
+   "rem": 124,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1004,
+   "frames": 62,
+   "attr": 32983,
+   "add": 130,
+   "rem": 125,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 988,
+   "frames": 60,
+   "attr": 3159,
+   "add": 130,
+   "rem": 125,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1121,
+   "frames": 62,
+   "attr": 124257,
+   "add": 130,
+   "rem": 125,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 993,
+   "frames": 59,
+   "attr": 71105,
+   "add": 1291,
+   "rem": 67,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 13023,
+   "add": 1355,
+   "rem": 124,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -3,
+   "frames": 1,
+   "attr": 3520,
+   "add": 130,
+   "rem": 125,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "hexbin",
+  "key": "hexbin_1000",
+  "init": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 39568,
+   "add": 653,
+   "rem": 19,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1002,
+   "frames": 61,
+   "attr": 68665,
+   "add": 31,
+   "rem": 66,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1008,
+   "frames": 62,
+   "attr": 33185,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1120,
+   "frames": 62,
+   "attr": 59421,
+   "add": 28,
+   "rem": 158,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 27096,
+   "add": 467,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 4920,
+   "add": 653,
+   "rem": 19,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 2846,
+   "add": 31,
+   "rem": 66,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "histogram",
+  "key": "histogram_1000",
+  "init": {
+   "settleMs": 997,
+   "frames": 62,
+   "attr": 2487,
+   "add": 147,
+   "rem": 30,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 6079,
+   "add": 58,
+   "rem": 42,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 1427,
+   "add": 40,
+   "rem": 35,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1106,
+   "frames": 62,
+   "attr": 3049,
+   "add": 40,
+   "rem": 35,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1002,
+   "frames": 61,
+   "attr": 1583,
+   "add": 118,
+   "rem": 21,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -7,
+   "frames": 1,
+   "attr": 718,
+   "add": 147,
+   "rem": 30,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -24,
+   "frames": 1,
+   "attr": 223,
+   "add": 58,
+   "rem": 42,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -8,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "histogram_fit",
+  "key": "histogram_fit_1000",
+  "init": {
+   "settleMs": 1688,
+   "frames": 103,
+   "attr": 12282,
+   "add": 241,
+   "rem": 26,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 2,
+   "settleMs": 1704,
+   "frames": 103,
+   "attr": 11071,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1009,
+   "frames": 62,
+   "attr": 903,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1800,
+   "frames": 103,
+   "attr": 18474,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1711,
+   "frames": 104,
+   "attr": 12125,
+   "add": 225,
+   "rem": 17,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -6,
+   "frames": 1,
+   "attr": 1978,
+   "add": 241,
+   "rem": 26,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 2,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 641,
+   "add": 32,
+   "rem": 27,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -3,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "image",
+  "key": "image_1000",
+  "init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 545,
+   "add": 133,
+   "rem": 34,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1006,
+   "frames": 61,
+   "attr": 2854,
+   "add": 49,
+   "rem": 30,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1001,
+   "frames": 61,
+   "attr": 1314,
+   "add": 34,
+   "rem": 29,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1117,
+   "frames": 62,
+   "attr": 2068,
+   "add": 28,
+   "rem": 29,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 266,
+   "add": 80,
+   "rem": 16,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -21,
+   "frames": 1,
+   "attr": 545,
+   "add": 133,
+   "rem": 34,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 170,
+   "add": 49,
+   "rem": 30,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -5,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "line",
+  "key": "line_1000",
+  "init": {
+   "settleMs": 986,
+   "frames": 61,
+   "attr": 72962,
+   "add": 1140,
+   "rem": 26,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 986,
+   "frames": 61,
+   "attr": 65959,
+   "add": 63,
+   "rem": 33,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 3641,
+   "add": 60,
+   "rem": 34,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1114,
+   "frames": 61,
+   "attr": 129387,
+   "add": 55,
+   "rem": 34,
+   "timedOut": false
+  },
+  "legendInline": true,
+  "legendOff": {
+   "settleMs": 1001,
+   "frames": 61,
+   "attr": 45587,
+   "add": 55,
+   "rem": 345,
+   "timedOut": false
+  },
+  "legendOn": {
+   "settleMs": 991,
+   "frames": 61,
+   "attr": 68400,
+   "add": 371,
+   "rem": 29,
+   "timedOut": false
+  },
+  "shinyRerender": {
+   "settleMs": 990,
+   "frames": 61,
+   "attr": 72723,
+   "add": 1108,
+   "rem": 17,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -8,
+   "frames": 1,
+   "attr": 11596,
+   "add": 1140,
+   "rem": 26,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -3,
+   "frames": 1,
+   "attr": 4166,
+   "add": 63,
+   "rem": 33,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -79,
+   "frames": 1,
+   "attr": 2901,
+   "add": 60,
+   "rem": 350,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "lollipop",
+  "key": "lollipop_100",
+  "init": {
+   "settleMs": 982,
+   "frames": 61,
+   "attr": 28748,
+   "add": 765,
+   "rem": 118,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 991,
+   "frames": 61,
+   "attr": 7995,
+   "add": 130,
+   "rem": 121,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 1041,
+   "add": 127,
+   "rem": 122,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1108,
+   "frames": 62,
+   "attr": 26285,
+   "add": 127,
+   "rem": 122,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 28176,
+   "add": 663,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -4,
+   "frames": 1,
+   "attr": 4748,
+   "add": 765,
+   "rem": 118,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 2,
+   "attr": 675,
+   "add": 130,
+   "rem": 121,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -3,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "parallel",
+  "key": "parallel_1000",
+  "init": {
+   "settleMs": 980,
+   "frames": 62,
+   "attr": 69460,
+   "add": 1154,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 999,
+   "frames": 62,
+   "attr": 65191,
+   "add": 53,
+   "rem": 33,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 3161,
+   "add": 38,
+   "rem": 23,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1116,
+   "frames": 59,
+   "attr": 64171,
+   "add": 38,
+   "rem": 23,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 990,
+   "frames": 61,
+   "attr": 70338,
+   "add": 1114,
+   "rem": 5,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 9460,
+   "add": 1154,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -2,
+   "frames": 1,
+   "attr": 4191,
+   "add": 53,
+   "rem": 33,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "point",
+  "key": "point_1000",
+  "init": {
+   "settleMs": 972,
+   "frames": 61,
+   "attr": 71509,
+   "add": 1128,
+   "rem": 28,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 980,
+   "frames": 61,
+   "attr": 46442,
+   "add": 47,
+   "rem": 24,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 992,
+   "frames": 61,
+   "attr": 3436,
+   "add": 47,
+   "rem": 21,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1108,
+   "frames": 61,
+   "attr": 128128,
+   "add": 47,
+   "rem": 21,
+   "timedOut": false
+  },
+  "legendInline": true,
+  "legendOff": {
+   "settleMs": 994,
+   "frames": 61,
+   "attr": 45779,
+   "add": 47,
+   "rem": 331,
+   "timedOut": false
+  },
+  "legendOn": {
+   "settleMs": 988,
+   "frames": 61,
+   "attr": 68102,
+   "add": 357,
+   "rem": 21,
+   "timedOut": false
+  },
+  "shinyRerender": {
+   "settleMs": 987,
+   "frames": 61,
+   "attr": 72315,
+   "add": 1094,
+   "rem": 13,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -11,
+   "frames": 1,
+   "attr": 11509,
+   "add": 1128,
+   "rem": 28,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -9,
+   "frames": 1,
+   "attr": 3842,
+   "add": 47,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 2889,
+   "add": 47,
+   "rem": 331,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "point_auto",
+  "key": "point_auto_1000",
+  "init": {
+   "settleMs": 974,
+   "frames": 61,
+   "attr": 71375,
+   "add": 1085,
+   "rem": 19,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 995,
+   "frames": 62,
+   "attr": 65754,
+   "add": 37,
+   "rem": 24,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 3552,
+   "add": 31,
+   "rem": 26,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1105,
+   "frames": 61,
+   "attr": 128368,
+   "add": 31,
+   "rem": 26,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 987,
+   "frames": 61,
+   "attr": 72267,
+   "add": 1084,
+   "rem": 17,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 11375,
+   "add": 1085,
+   "rem": 19,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -10,
+   "frames": 1,
+   "attr": 4083,
+   "add": 37,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "pointcloud",
+  "key": "pointcloud_1000",
+  "init": {
+   "settleMs": -263,
+   "frames": 2,
+   "attr": 132,
+   "add": 44,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 0,
+   "settleMs": -17,
+   "frames": 1,
+   "attr": 33,
+   "add": 10,
+   "rem": 6,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": -11,
+   "frames": 1,
+   "attr": 44,
+   "add": 18,
+   "rem": 11,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 116,
+   "frames": 1,
+   "attr": 44,
+   "add": 10,
+   "rem": 6,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": -145,
+   "frames": 2,
+   "attr": 110,
+   "add": 44,
+   "rem": 6,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -149,
+   "frames": 2,
+   "attr": 132,
+   "add": 44,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 0,
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 33,
+   "add": 10,
+   "rem": 6,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "qq",
+  "key": "qq_1000",
+  "init": {
+   "settleMs": 982,
+   "frames": 60,
+   "attr": 71804,
+   "add": 1096,
+   "rem": 22,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 994,
+   "frames": 62,
+   "attr": 65948,
+   "add": 34,
+   "rem": 25,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1001,
+   "frames": 61,
+   "attr": 3568,
+   "add": 31,
+   "rem": 26,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1117,
+   "frames": 61,
+   "attr": 128818,
+   "add": 31,
+   "rem": 26,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 997,
+   "frames": 61,
+   "attr": 72682,
+   "add": 1088,
+   "rem": 17,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 11444,
+   "add": 1096,
+   "rem": 22,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -4,
+   "frames": 2,
+   "attr": 4094,
+   "add": 34,
+   "rem": 25,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "quantile_dots",
+  "key": "quantile_dots_1000",
+  "init": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 4680,
+   "add": 133,
+   "rem": 18,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 993,
+   "frames": 61,
+   "attr": 5595,
+   "add": 24,
+   "rem": 19,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1005,
+   "frames": 61,
+   "attr": 661,
+   "add": 24,
+   "rem": 19,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1109,
+   "frames": 61,
+   "attr": 4887,
+   "add": 24,
+   "rem": 19,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1001,
+   "frames": 61,
+   "attr": 4515,
+   "add": 123,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 1020,
+   "add": 133,
+   "rem": 18,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 315,
+   "add": 24,
+   "rem": 19,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "radar",
+  "key": "radar_1000",
+  "init": {
+   "settleMs": 983,
+   "frames": 61,
+   "attr": 2807,
+   "add": 67,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1001,
+   "frames": 62,
+   "attr": 772,
+   "add": 34,
+   "rem": 15,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1007,
+   "frames": 62,
+   "attr": 224,
+   "add": 26,
+   "rem": 11,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1112,
+   "frames": 61,
+   "attr": 1660,
+   "add": 26,
+   "rem": 11,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1005,
+   "frames": 62,
+   "attr": 2826,
+   "add": 67,
+   "rem": 5,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -17,
+   "frames": 1,
+   "attr": 347,
+   "add": 67,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 162,
+   "add": 34,
+   "rem": 15,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "rangeBar",
+  "key": "rangeBar_1000",
+  "init": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 609,
+   "add": 53,
+   "rem": 12,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 997,
+   "frames": 61,
+   "attr": 1503,
+   "add": 30,
+   "rem": 15,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 476,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1114,
+   "frames": 61,
+   "attr": 803,
+   "add": 21,
+   "rem": 16,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1014,
+   "frames": 62,
+   "attr": 551,
+   "add": 53,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 243,
+   "add": 53,
+   "rem": 12,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 100,
+   "add": 30,
+   "rem": 15,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "raster",
+  "key": "raster_1000",
+  "init": {
+   "settleMs": -10,
+   "frames": 1,
+   "attr": 448,
+   "add": 108,
+   "rem": 29,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1003,
+   "frames": 61,
+   "attr": 944,
+   "add": 31,
+   "rem": 25,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 434,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1104,
+   "frames": 61,
+   "attr": 1188,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 267,
+   "add": 80,
+   "rem": 16,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -11,
+   "frames": 1,
+   "attr": 448,
+   "add": 108,
+   "rem": 29,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 90,
+   "add": 31,
+   "rem": 25,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "regression",
+  "key": "regression_1000",
+  "init": {
+   "settleMs": 974,
+   "frames": 61,
+   "attr": 71663,
+   "add": 1090,
+   "rem": 17,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 4,
+   "settleMs": 983,
+   "frames": 61,
+   "attr": 64831,
+   "add": 40,
+   "rem": 23,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 992,
+   "frames": 60,
+   "attr": 3517,
+   "add": 34,
+   "rem": 25,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1122,
+   "frames": 62,
+   "attr": 128519,
+   "add": 34,
+   "rem": 25,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 986,
+   "frames": 61,
+   "attr": 71553,
+   "add": 1089,
+   "rem": 15,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -10,
+   "frames": 1,
+   "attr": 11423,
+   "add": 1090,
+   "rem": 17,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 4,
+   "settleMs": -8,
+   "frames": 2,
+   "attr": 4111,
+   "add": 40,
+   "rem": 23,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "ridgeline",
+  "key": "ridgeline_1000",
+  "init": {
+   "settleMs": 998,
+   "frames": 61,
+   "attr": 825,
+   "add": 97,
+   "rem": 19,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 576,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 390,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1104,
+   "frames": 61,
+   "attr": 1330,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1013,
+   "frames": 62,
+   "attr": 679,
+   "add": 82,
+   "rem": 11,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -8,
+   "frames": 1,
+   "attr": 459,
+   "add": 97,
+   "rem": 19,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 88,
+   "add": 28,
+   "rem": 23,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "sankey",
+  "key": "sankey_1000",
+  "init": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 1682,
+   "add": 63,
+   "rem": 14,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1012,
+   "frames": 61,
+   "attr": 2071,
+   "add": 23,
+   "rem": 20,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 87,
+   "add": 23,
+   "rem": 20,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1117,
+   "frames": 62,
+   "attr": 768,
+   "add": 23,
+   "rem": 20,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1012,
+   "frames": 61,
+   "attr": 1660,
+   "add": 63,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -13,
+   "frames": 1,
+   "attr": 340,
+   "add": 63,
+   "rem": 14,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 119,
+   "add": 23,
+   "rem": 20,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "survfit",
+  "key": "survfit_1000",
+  "init": {
+   "settleMs": 985,
+   "frames": 61,
+   "attr": 72830,
+   "add": 1103,
+   "rem": 25,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 3,
+   "settleMs": 989,
+   "frames": 61,
+   "attr": 46978,
+   "add": 37,
+   "rem": 28,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 994,
+   "frames": 60,
+   "attr": 3570,
+   "add": 34,
+   "rem": 29,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1115,
+   "frames": 62,
+   "attr": 128882,
+   "add": 34,
+   "rem": 29,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 993,
+   "frames": 61,
+   "attr": 72695,
+   "add": 1094,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 11464,
+   "add": 1103,
+   "rem": 25,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 3,
+   "settleMs": -4,
+   "frames": 2,
+   "attr": 3790,
+   "add": 37,
+   "rem": 28,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "treemap",
+  "key": "treemap_1000",
+  "init": {
+   "settleMs": 982,
+   "frames": 60,
+   "attr": 2686,
+   "add": 332,
+   "rem": 1,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 0,
+   "settleMs": 1004,
+   "frames": 62,
+   "attr": 3957,
+   "add": 290,
+   "rem": 45,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1005,
+   "frames": 61,
+   "attr": 3957,
+   "add": 290,
+   "rem": 45,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1105,
+   "frames": 61,
+   "attr": 4277,
+   "add": 290,
+   "rem": 45,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1008,
+   "frames": 62,
+   "attr": 2696,
+   "add": 332,
+   "rem": 6,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -12,
+   "frames": 1,
+   "attr": 766,
+   "add": 332,
+   "rem": 1,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 0,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 663,
+   "add": 290,
+   "rem": 45,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "violin",
+  "key": "violin_1000",
+  "init": {
+   "settleMs": 1999,
+   "frames": 121,
+   "attr": 1508,
+   "add": 81,
+   "rem": 18,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 5,
+   "settleMs": 1008,
+   "frames": 62,
+   "attr": 2576,
+   "add": 36,
+   "rem": 23,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1010,
+   "frames": 61,
+   "attr": 824,
+   "add": 30,
+   "rem": 25,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1110,
+   "frames": 61,
+   "attr": 2012,
+   "add": 30,
+   "rem": 25,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 2009,
+   "frames": 121,
+   "attr": 1429,
+   "add": 83,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -5,
+   "frames": 1,
+   "attr": 416,
+   "add": 81,
+   "rem": 18,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 5,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 136,
+   "add": 36,
+   "rem": 23,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "waffle",
+  "key": "waffle_1000",
+  "init": {
+   "settleMs": 982,
+   "frames": 61,
+   "attr": 7361,
+   "add": 144,
+   "rem": 0,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 1011,
+   "frames": 62,
+   "attr": 1140,
+   "add": 31,
+   "rem": 2,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1015,
+   "frames": 61,
+   "attr": 1140,
+   "add": 31,
+   "rem": 2,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1104,
+   "frames": 61,
+   "attr": 1150,
+   "add": 31,
+   "rem": 2,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 1014,
+   "frames": 62,
+   "attr": 7439,
+   "add": 144,
+   "rem": 5,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -18,
+   "frames": 1,
+   "attr": 1361,
+   "add": 144,
+   "rem": 0,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": -1,
+   "frames": 1,
+   "attr": 408,
+   "add": 31,
+   "rem": 2,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -2,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ },
+ {
+  "type": "waterfall",
+  "key": "waterfall_1000",
+  "init": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 1369,
+   "add": 105,
+   "rem": 24,
+   "timedOut": false
+  },
+  "update": {
+   "layers": 1,
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 1424,
+   "add": 36,
+   "rem": 27,
+   "timedOut": false
+  },
+  "optionsNoop": {
+   "settleMs": 1000,
+   "frames": 61,
+   "attr": 570,
+   "add": 33,
+   "rem": 28,
+   "timedOut": false
+  },
+  "resize": {
+   "settleMs": 1106,
+   "frames": 61,
+   "attr": 2750,
+   "add": 33,
+   "rem": 28,
+   "timedOut": false
+  },
+  "legendInline": false,
+  "shinyRerender": {
+   "settleMs": 999,
+   "frames": 61,
+   "attr": 1243,
+   "add": 97,
+   "rem": 19,
+   "timedOut": false
+  },
+  "leak": {
+   "rafAfterDestroy": 0,
+   "liveIntervals": 0
+  },
+  "errors": [],
+  "rm_init": {
+   "settleMs": -11,
+   "frames": 1,
+   "attr": 515,
+   "add": 105,
+   "rem": 24,
+   "timedOut": false
+  },
+  "rm_update": {
+   "layers": 1,
+   "settleMs": 0,
+   "frames": 1,
+   "attr": 104,
+   "add": 36,
+   "rem": 27,
+   "timedOut": false
+  },
+  "rm_legendOff": {
+   "settleMs": -1,
+   "frames": 0,
+   "attr": 0,
+   "add": 0,
+   "rem": 0,
+   "timedOut": false
+  }
+ }
+]

@@ -1,0 +1,1133 @@
+[
+ {
+  "type": "area",
+  "key": "area_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 13,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 13,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "errors": []
+ },
+ {
+  "type": "bar",
+  "key": "bar_100",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 106,
+   "overlaps": 580
+  },
+  "allText": {
+   "n": 106,
+   "overlaps": 580
+  },
+  "textOutsideSvg": 4,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "errors": []
+ },
+ {
+  "type": "beeswarm",
+  "key": "beeswarm_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 6,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 6,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "beeswarm-point",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 199
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "boxplot",
+  "key": "boxplot_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-box-outliers",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "bump",
+  "key": "bump_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 16,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 6,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "bump-dot bump-dot-0",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "calendarHeatmap",
+  "key": "calendarHeatmap_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 15,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "myIO-calendar-cell",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "candlestick",
+  "key": "candlestick_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "body",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 232
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 251,
+  "errors": []
+ },
+ {
+  "type": "comparison",
+  "key": "comparison_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 13,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-cmp-outliers",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "donut",
+  "key": "donut_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 6,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 3,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": null,
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "dumbbell",
+  "key": "dumbbell_100",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 105,
+   "overlaps": 580
+  },
+  "allText": {
+   "n": 105,
+   "overlaps": 580
+  },
+  "textOutsideSvg": 4,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "dumbbell-high",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "field",
+  "key": "field_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 22,
+   "overlaps": 4
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": null,
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "funnel",
+  "key": "funnel_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 1,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "funnel-stage",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "gauge",
+  "key": "gauge_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 4,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "myIO-gauge-threshold",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "groupedBar",
+  "key": "groupedBar_100",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 106,
+   "overlaps": 580
+  },
+  "allText": {
+   "n": 109,
+   "overlaps": 580
+  },
+  "textOutsideSvg": 4,
+  "legendClipped": false,
+  "legendItems": 3,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": null,
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "heatmap",
+  "key": "heatmap_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 62,
+   "overlaps": 89
+  },
+  "allText": {
+   "n": 62,
+   "overlaps": 89
+  },
+  "textOutsideSvg": 1,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-heatmap-chart-hm",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "hexbin",
+  "key": "hexbin_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-hexbin-chart-hex",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "histogram",
+  "key": "histogram_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-bar-chart-hist",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "histogram_fit",
+  "key": "histogram_fit_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-hf-fit",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "image",
+  "key": "image_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 9,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 9,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "errors": []
+ },
+ {
+  "type": "line",
+  "key": "line_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 11,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 14,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 3,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-c",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": true,
+   "w": 174
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "lollipop",
+  "key": "lollipop_100",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 106,
+   "overlaps": 580
+  },
+  "allText": {
+   "n": 106,
+   "overlaps": 580
+  },
+  "textOutsideSvg": 4,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "lollipop-head",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "parallel",
+  "key": "parallel_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 27,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 33,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 2,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "parallel-line",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 215
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "point",
+  "key": "point_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 13,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 3,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-b",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": true,
+   "w": 174
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "point_auto",
+  "key": "point_auto_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-pts",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 190
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "pointcloud",
+  "key": "pointcloud_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "errors": []
+ },
+ {
+  "type": "qq",
+  "key": "qq_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-qq-points",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 210
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 250,
+  "errors": []
+ },
+ {
+  "type": "quantile_dots",
+  "key": "quantile_dots_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "quantile-dots-point",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "radar",
+  "key": "radar_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 11,
+   "overlaps": 1
+  },
+  "textOutsideSvg": 1,
+  "legendClipped": false,
+  "legendItems": 2,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "radar-polygon",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 252
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "rangeBar",
+  "key": "rangeBar_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 4,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 4,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-rangeBar-chart-meanCI",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": true,
+   "w": 235
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "raster",
+  "key": "raster_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 11,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 11,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "errors": []
+ },
+ {
+  "type": "regression",
+  "key": "regression_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 7,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 9,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-regdata",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": true,
+   "w": 217
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 250,
+  "errors": []
+ },
+ {
+  "type": "ridgeline",
+  "key": "ridgeline_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 9,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-area-chart-rl-6-density",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": true,
+   "w": 253
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "sankey",
+  "key": "sankey_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 11,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-sankey-node-chart-Flow",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "survfit",
+  "key": "survfit_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 10,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-point-chart-kmcurve",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 243
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "treemap",
+  "key": "treemap_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 34,
+   "overlaps": 496
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 2,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": null,
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 253,
+  "errors": []
+ },
+ {
+  "type": "violin",
+  "key": "violin_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 8,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-rangeBar-chart-vio-iqr_box",
+  "tooltipWhilePressed": {
+   "visible": false
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ },
+ {
+  "type": "waffle",
+  "key": "waffle_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 0,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 4,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "legendClipped": false,
+  "legendItems": 4,
+  "legendHitH": 20,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "waffle-cell",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 0,
+  "errors": []
+ },
+ {
+  "type": "waterfall",
+  "key": "waterfall_1000",
+  "docOverflowX": false,
+  "svgW": 390,
+  "tickText": {
+   "n": 12,
+   "overlaps": 0
+  },
+  "allText": {
+   "n": 12,
+   "overlaps": 0
+  },
+  "textOutsideSvg": 0,
+  "fab": [
+   40,
+   40
+  ],
+  "svgTouchAction": "auto",
+  "markTapped": "tag-waterfall-chart-PL",
+  "tooltipWhilePressed": {
+   "visible": true,
+   "offscreen": false,
+   "w": 154
+  },
+  "tooltipAfterLift": {
+   "visible": false
+  },
+  "pageScrollPxOverChart": 252,
+  "errors": []
+ }
+]

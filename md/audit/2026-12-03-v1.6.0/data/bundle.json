@@ -1,0 +1,72 @@
+[
+ {
+  "cpuThrottle": 1,
+  "run": 0,
+  "evalMs": 4,
+  "heapMB": 10,
+  "bar100PaintMs": 40
+ },
+ {
+  "cpuThrottle": 1,
+  "run": 1,
+  "evalMs": 10,
+  "heapMB": 10,
+  "bar100PaintMs": 24
+ },
+ {
+  "cpuThrottle": 1,
+  "run": 2,
+  "evalMs": 10,
+  "heapMB": 10,
+  "bar100PaintMs": 23
+ },
+ {
+  "cpuThrottle": 1,
+  "run": 3,
+  "evalMs": 10,
+  "heapMB": 10,
+  "bar100PaintMs": 24
+ },
+ {
+  "cpuThrottle": 1,
+  "run": 4,
+  "evalMs": 11,
+  "heapMB": 10,
+  "bar100PaintMs": 25
+ },
+ {
+  "cpuThrottle": 4,
+  "run": 0,
+  "evalMs": 5,
+  "heapMB": 10,
+  "bar100PaintMs": 85
+ },
+ {
+  "cpuThrottle": 4,
+  "run": 1,
+  "evalMs": 5,
+  "heapMB": 10,
+  "bar100PaintMs": 80
+ },
+ {
+  "cpuThrottle": 4,
+  "run": 2,
+  "evalMs": 5,
+  "heapMB": 10,
+  "bar100PaintMs": 80
+ },
+ {
+  "cpuThrottle": 4,
+  "run": 3,
+  "evalMs": 6,
+  "heapMB": 10,
+  "bar100PaintMs": 83
+ },
+ {
+  "cpuThrottle": 4,
+  "run": 4,
+  "evalMs": 4,
+  "heapMB": 10,
+  "bar100PaintMs": 75
+ }
+]
