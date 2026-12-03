@@ -440,7 +440,9 @@ mydar_track_band <- function(walk) {
 #'   Shiny \code{renderUI()}, or save it with \code{htmltools::save_html()}.
 #' @examples
 #' if (requireNamespace("htmltools", quietly = TRUE)) {
-#'   mydar_dashboard(mydar_iphone_walk)
+#'   dash <- mydar_dashboard(mydar_iphone_walk)
+#'   # Printing a browsable page opens it in the viewer or web browser.
+#'   if (interactive()) print(dash)
 #' }
 #' @export
 mydar_dashboard <- function(walk, points = NULL, profile = NULL, width = 0.5) {
