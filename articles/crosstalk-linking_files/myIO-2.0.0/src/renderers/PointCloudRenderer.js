@@ -934,23 +934,29 @@ function createView(chart, layer, opts) {
       // The phone's path runs at hand height. In 2D it is the line inside the
       // band, as in the app; in 3D, with the band on the ground, it would
       // float above it, so the band alone shows the track there.
+      // In 2D the path, the focus ring and the scale bar share the ink that
+      // contrasts with the plan background.
+      const ink = plan ? scaleInk(bg) : null;
       const phonePath = !!track && (plan || !band);
       canvas.dataset.phonePath = phonePath ? "1" : "0";
-      if (phonePath) drawLines({ view: m.view, proj: m.proj, position: track, count: track.length, color: plan ? [0.11, 0.14, 0.19, 1] : [0.94, 0.62, 0.2, 1], primitive: "line strip" });
+      canvas.dataset.phonePathInk = phonePath && plan ? ink : "";
+      let pathColor = [0.94, 0.62, 0.2, 1];
+      if (plan) { const c = d3.rgb(ink); pathColor = [c.r / 255, c.g / 255, c.b / 255, 1]; }
+      if (phonePath) drawLines({ view: m.view, proj: m.proj, position: track, count: track.length, color: pathColor, primitive: "line strip" });
       if (profileLine) drawLines({ view: m.view, proj: m.proj, position: profileLine, count: profileLine.length, color: plan ? [0, 0.447, 0.698, 1] : [0.34, 0.71, 0.91, 1], primitive: "line strip" });
       if (plan) {
         const ppm = (m.pixelsPerMeter || 1) / dpr;
         const target = 90 / ppm;
         const pow = Math.pow(10, Math.floor(Math.log10(target)));
         const nice = [1, 2, 5, 10].map((k) => k * pow).filter((v) => v <= target).pop() || pow;
-        scale.style("display", null).style("color", scaleInk(bg)).style("width", Math.round(nice * ppm) + "px").text(nice >= 1 ? nice + " m" : Math.round(nice * 100) + " cm");
+        scale.style("display", null).style("color", ink).style("width", Math.round(nice * ppm) + "px").text(nice >= 1 ? nice + " m" : Math.round(nice * 100) + " cm");
       } else {
         scale.style("display", "none");
       }
       placeSelection();
       if (plan && state.focus) {
         const p = planPixel(state.focus[0], state.focus[1]);
-        focusMark.style("display", null).style("left", p[0] + "px").style("top", p[1] + "px");
+        focusMark.style("display", null).style("color", ink).style("left", p[0] + "px").style("top", p[1] + "px");
       } else {
         focusMark.style("display", "none");
       }

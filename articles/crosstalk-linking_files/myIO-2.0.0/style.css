@@ -1065,7 +1065,7 @@
 .myIO-pc-along-icon { flex: none; width: 18px; height: 18px; color: #5b6575; }
 .myIO-pc-along-input { flex: 1 1 auto; min-width: 0; margin: 0; accent-color: #1f5f8b; cursor: pointer; }
 .myIO-pc-along-input:focus-visible { outline: 3px solid #b55d00; outline-offset: 2px; }
-.myIO-pc-focus { position: absolute; width: 12px; height: 12px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%; background: #1f5f8b; box-shadow: 0 0 0 1.5px #1d2430; pointer-events: none; }
+.myIO-pc-focus { position: absolute; width: 12px; height: 12px; margin: -8px 0 0 -8px; border: 2px solid #fff; border-radius: 50%; background: #1f5f8b; color: #1d2430; box-shadow: 0 0 0 1.5px currentColor; pointer-events: none; }
 .myIO-pc-scale { position: absolute; right: 12px; bottom: 14px; height: 6px; color: #1d2430; border: 2px solid currentColor; border-top: 0; font-size: 11px; line-height: 1; text-align: center; padding-bottom: 12px; box-sizing: content-box; pointer-events: none; }
 @media (max-width: 520px) {
   .myIO-pc-hint { display: none; }

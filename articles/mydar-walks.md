@@ -149,12 +149,12 @@ mydar_profile_view(walk, from = line$from, to = line$to, width = 0.5)
 
 head(mydar_profile(walk, from = line$from, to = line$to))
 #>   distance       offset point_id     x      y         z class       class_name
-#> 1    2.146 -0.200905845     1247 2.146 13.593 0.3133428     3   Low vegetation
-#> 2    2.332  0.018094155     1381 2.332 13.812 0.3803428     0 Never classified
-#> 3    2.349  0.009094155     1354 2.349 13.803 0.3683428     3   Low vegetation
-#> 4    2.400 -0.178905845     1365 2.400 13.615 0.3873428     3   Low vegetation
-#> 5    2.425 -0.159905845     1341 2.425 13.634 0.3713428     3   Low vegetation
-#> 6    2.523 -0.182905845     1386 2.523 13.611 0.4223428     3   Low vegetation
+#> 1    2.146 -0.200905845       73 2.146 13.593 0.3133428     3   Low vegetation
+#> 2    2.332  0.018094155      100 2.332 13.812 0.3803428     0 Never classified
+#> 3    2.349  0.009094155      106 2.349 13.803 0.3683428     3   Low vegetation
+#> 4    2.400 -0.178905845      120 2.400 13.615 0.3873428     3   Low vegetation
+#> 5    2.425 -0.159905845      125 2.425 13.634 0.3713428     3   Low vegetation
+#> 6    2.523 -0.182905845      149 2.523 13.611 0.4223428     3   Low vegetation
 #>      sigma_m source  r  g  b
 #> 1 0.02614520  LiDAR 65 67 54
 #> 2 0.02442709  LiDAR  0  0  0

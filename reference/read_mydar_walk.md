@@ -84,10 +84,11 @@ read_mydar_trajectory(path)
 
 - points:
 
-  One row per kept point: `point_id` (row in the file), `x`, `y`, `z`,
-  `class` (LAS code), `class_name`, `sigma_m` (the file's per-point
-  1-sigma, per axis, in meters), `source` (`"LiDAR"` or `"camera"`) and,
-  when the cloud is colored, `r`, `g`, `b` (0-255).
+  One row per kept point: `point_id` (row in the cloud sorted by x, y
+  and z), `x`, `y`, `z`, `class` (LAS code), `class_name`, `sigma_m`
+  (the file's per-point 1-sigma, per axis, in meters), `source`
+  (`"LiDAR"` or `"camera"`) and, when the cloud is colored, `r`, `g`,
+  `b` (0-255).
 
 - terrain:
 
