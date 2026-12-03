@@ -19,6 +19,14 @@ License:   BSD-3-Clause
 Copyright: 2019 Mike Bostock
 URL:       https://github.com/d3/d3-sankey
 
+Name:      AlaSQL
+Version:   4.23.1
+License:   MIT
+Copyright: 2014-present Andrey Gershun and contributors
+URL:       https://github.com/AlaSQL/alasql
+Source:    https://www.npmjs.com/package/alasql
+Bundled:   inst/htmlwidgets/myIO/myIOapi.js
+
 Name:      jsPDF
 Version:   2.5.2
 License:   MIT
