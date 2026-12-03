@@ -1,0 +1,382 @@
+[
+ {
+  "type": "area",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "area",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "bar",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "bar",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "beeswarm",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "beeswarm",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "boxplot",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "boxplot",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "bump",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "bump",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "calendarHeatmap",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "calendarHeatmap",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "candlestick",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "candlestick",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "comparison",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "comparison",
+  "width": 390,
+  "marksUnderFab": 2
+ },
+ {
+  "type": "donut",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "donut",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "dumbbell",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "dumbbell",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "field",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "field",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "funnel",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "funnel",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "gauge",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "gauge",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "groupedBar",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "groupedBar",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "heatmap",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "heatmap",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "hexbin",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "hexbin",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "histogram",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "histogram",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "histogram_fit",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "histogram_fit",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "image",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "image",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "line",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "line",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "lollipop",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "lollipop",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "parallel",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "parallel",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "point",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "point",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "point_auto",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "point_auto",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "pointcloud",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "pointcloud",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "qq",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "qq",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "quantile_dots",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "quantile_dots",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "radar",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "radar",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "rangeBar",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "rangeBar",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "raster",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "raster",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "regression",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "regression",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "ridgeline",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "ridgeline",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "sankey",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "sankey",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "survfit",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "survfit",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "treemap",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "treemap",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "violin",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "violin",
+  "width": 390,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "waffle",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "waffle",
+  "width": 390,
+  "marksUnderFab": 1
+ },
+ {
+  "type": "waterfall",
+  "width": 760,
+  "marksUnderFab": 0
+ },
+ {
+  "type": "waterfall",
+  "width": 390,
+  "marksUnderFab": 0
+ }
+]

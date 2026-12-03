@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/repo/inst/htmlwidgets/myIO/style.css">
+<style>body{margin:0;font-family:system-ui} #chart{width:100%;height:400px;position:relative}</style>
+<script>
+window.__raf=0; const _raf=window.requestAnimationFrame.bind(window); window.requestAnimationFrame=function(cb){window.__raf++;return _raf(cb)};
+window.__intervals=new Set(); const _si=window.setInterval, _ci=window.clearInterval;
+window.setInterval=function(){const id=_si.apply(window,arguments);window.__intervals.add(id);return id}; window.clearInterval=function(id){window.__intervals.delete(id);return _ci(id)};
+</script>
+<script src="/repo/inst/htmlwidgets/lib/d3.min.js"></script>
+<script src="/repo/inst/htmlwidgets/lib/d3-hexbin.js"></script>
+<script src="/repo/inst/htmlwidgets/lib/d3-sankey.min.js"></script>
+<script>window.__tbundle0=performance.now();</script>
+<script src="/repo/inst/htmlwidgets/myIO/myIOapi.js"></script>
+<script>window.__tbundle1=performance.now();</script>
+</head><body><div id="chart"></div>
+<script>
+window.__errors=[]; window.addEventListener('error',e=>__errors.push(String(e.message)));
+const _cw=console.warn; console.warn=function(){__errors.push('warn:'+Array.from(arguments).join(' '));_cw.apply(console,arguments)};
+const _ce=console.error; console.error=function(){__errors.push('err:'+Array.from(arguments).join(' '));_ce.apply(console,arguments)};
+window.__mut={attr:0,add:0,rem:0,last:0,frames:new Set()};
+new MutationObserver(ms=>{const t=performance.now();for(const m of ms){if(m.type==='attributes')__mut.attr++;else{__mut.add+=m.addedNodes.length;__mut.rem+=m.removedNodes.length}}__mut.last=t;__mut.frames.add(Math.round(t/16))}).observe(document.getElementById('chart'),{subtree:true,attributes:true,childList:true});
+window.__resetMut=()=>{__mut={attr:0,add:0,rem:0,last:performance.now(),frames:new Set()}};
+window.__settle=(quiet=250,max=30000)=>new Promise(res=>{const t0=performance.now();(function poll(){const now=performance.now();if(now-__mut.last>quiet||now-t0>max)res({settleMs:Math.round(__mut.last-t0),frames:__mut.frames.size,attr:__mut.attr,add:__mut.add,rem:__mut.rem,timedOut:now-t0>max});else setTimeout(poll,50)})()});
+window.__mount=async(key)=>{
+  const r=await fetch('/cfg/'+key+'.json'); const txt=await r.text();
+  const tp=performance.now(); const x=JSON.parse(txt); const parseMs=performance.now()-tp;
+  window.__x=x; const el=document.getElementById('chart'); el.innerHTML='';
+  __resetMut(); const t0=performance.now();
+  window.__chart=new myIOchart({element:el,config:x.config,width:el.clientWidth,height:el.clientHeight});
+  const syncMs=performance.now()-t0;
+  await new Promise(r=>_raf(()=>_raf(r)));
+  const paintMs=performance.now()-t0;
+  return {jsonBytes:txt.length,parseMs:Math.round(parseMs),syncMs:Math.round(syncMs),paintMs:Math.round(paintMs),nodes:el.querySelectorAll('*').length};
+};
+</script></body></html>
