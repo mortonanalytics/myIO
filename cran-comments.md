@@ -1,14 +1,15 @@
 ## Resubmission
 
-This resubmits 1.5.0 after the automatic pre-tests (2026-12-03) reported two NOTEs:
+This resubmits 1.5.0 after the automatic pre-tests (2026-12-03) reported:
 
 - Possibly misspelled words in DESCRIPTION: "myDAR" is now quoted as a software
   name; "georeferenced" and "orthophoto" are reworded.
-- Detritus in the temp directory ('calibre-dqo4gvd_', Debian only): myIO does not
-  create this. Nothing in the package, its tests, examples or vignettes calls
-  calibre or writes a directory with that prefix, and the Windows pre-test and
-  all our check runs leave no temp files. We believe it comes from another
-  process on the check machine.
+- Detritus in the temp directory ('calibre-*', Debian): the example for
+  mydar_dashboard() auto-printed a browsable HTML page, which opened the system
+  HTML viewer (calibre on the Debian check machine). The example now assigns the
+  page and prints it only if interactive(). A full R CMD check --as-cran
+  --run-donttest with R_BROWSER pointed at a logger records no browser calls and
+  leaves nothing in the temp directory.
 
 inst/COPYRIGHTS and Authors@R now also credit three bundled JavaScript
 libraries that were missing: regl and regl-scatterplot (MIT) and Apache Arrow
