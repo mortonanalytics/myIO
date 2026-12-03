@@ -16,6 +16,9 @@
 - **yWorks GmbH**. Copyright holder.  
   jsPDF library
 
+- **Andrey Gershun**. Copyright holder.  
+  AlaSQL library
+
 ## Citation
 
 Source:
