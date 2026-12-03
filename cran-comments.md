@@ -1,3 +1,19 @@
+## Resubmission
+
+This resubmits 1.5.0 after the automatic pre-tests (2026-12-03) reported two NOTEs:
+
+- Possibly misspelled words in DESCRIPTION: "myDAR" is now quoted as a software
+  name; "georeferenced" and "orthophoto" are reworded.
+- Detritus in the temp directory ('calibre-dqo4gvd_', Debian only): myIO does not
+  create this. Nothing in the package, its tests, examples or vignettes calls
+  calibre or writes a directory with that prefix, and the Windows pre-test and
+  all our check runs leave no temp files. We believe it comes from another
+  process on the check machine.
+
+inst/COPYRIGHTS and Authors@R now also credit three bundled JavaScript
+libraries that were missing: regl and regl-scatterplot (MIT) and Apache Arrow
+(Apache-2.0, with its NOTICE line).
+
 ## Update
 
 This is an update from myIO 1.4.0, the version currently on CRAN. Version 1.5.0
