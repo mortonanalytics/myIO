@@ -2,6 +2,8 @@
 
 ## myIO 1.5.0
 
+CRAN release: 2026-12-03
+
 ### New features
 
 - New `field` chart type plays back player tracking data on a pitch. Map
