@@ -17,15 +17,15 @@ Toggle navigation
 
 ![](logo.png) myIO
 
-- [ Home](#tab-5422-1)
-- [ Comparisons](#tab-5422-2)
-- [ Trends & Time](#tab-5422-3)
-- [ Distributions](#tab-5422-4)
-- [ Relationships & Models](#tab-5422-5)
-- [ Sports](#tab-5422-6)
-- [ myDAR walk](#tab-5422-7)
-- [ Interactivity](#tab-5422-8)
-- [ Theme & Export](#tab-5422-9)
+- [ Home](#tab-4019-1)
+- [ Comparisons](#tab-4019-2)
+- [ Trends & Time](#tab-4019-3)
+- [ Distributions](#tab-4019-4)
+- [ Relationships & Models](#tab-4019-5)
+- [ Sports](#tab-4019-6)
+- [ myDAR walk](#tab-4019-7)
+- [ Interactivity](#tab-4019-8)
+- [ Theme & Export](#tab-4019-9)
 
 ![](logo.png)
 
@@ -400,8 +400,8 @@ over the orthophoto, 3D the cloud with the orthophoto draped on the
 terrain and the phone's mesh. The orange band along the track darkens
 where map-position uncertainty rises.
 
-- [Map and profile](#tab-2271-1)
-- [Quality](#tab-2271-2)
+- [Map and profile](#tab-3126-1)
+- [Quality](#tab-3126-2)
 
 Map
 
