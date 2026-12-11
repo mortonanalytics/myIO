@@ -1,0 +1,1165 @@
+[
+ {
+  "type": "area",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 18
+  },
+  "sizes": {
+   "13px": 18
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 18
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "area",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 18
+  },
+  "sizes": {
+   "13px": 18
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 18
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "bar",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 106
+  },
+  "sizes": {
+   "13px": 106
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 106
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "bar",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 106
+  },
+  "sizes": {
+   "13px": 106
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 106
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "beeswarm",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 16
+  },
+  "sizes": {
+   "13px": 16
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 16
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "beeswarm",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 16
+  },
+  "sizes": {
+   "13px": 16
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 16
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "boxplot",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 7
+  },
+  "sizes": {
+   "13px": 7
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 7
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "boxplot",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 7
+  },
+  "sizes": {
+   "13px": 7
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 7
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "bump",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 20
+  },
+  "sizes": {
+   "13px": 14,
+   "12px": 6
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 20
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "bump",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 20
+  },
+  "sizes": {
+   "13px": 14,
+   "12px": 6
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 20
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "calendarHeatmap",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "10px": 15
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "calendarHeatmap",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "10px": 15
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "candlestick",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "13px": 15
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "candlestick",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "13px": 15
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "comparison",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "11px": 3,
+   "13px": 10
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "comparison",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "11px": 3,
+   "13px": 10
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "donut",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 6
+  },
+  "sizes": {
+   "12px": 6
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 6
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "donut",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 6
+  },
+  "sizes": {
+   "12px": 6
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 6
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "dumbbell",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 105
+  },
+  "sizes": {
+   "13px": 105
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 105
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "dumbbell",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 105
+  },
+  "sizes": {
+   "13px": 105
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 105
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "field",
+  "dark": false,
+  "fonts": {
+   "system-ui": 22
+  },
+  "sizes": {
+   "1.7px": 22
+  },
+  "fills": {
+   "rgb(255, 255, 255)": 22
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "field",
+  "dark": true,
+  "fonts": {
+   "system-ui": 22
+  },
+  "sizes": {
+   "1.7px": 22
+  },
+  "fills": {
+   "rgb(255, 255, 255)": 22
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "funnel",
+  "dark": false,
+  "fonts": {
+   "system-ui": 8
+  },
+  "sizes": {
+   "16px": 4,
+   "12px": 4
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 8
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "funnel",
+  "dark": true,
+  "fonts": {
+   "system-ui": 8
+  },
+  "sizes": {
+   "16px": 4,
+   "12px": 4
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 6,
+   "rgb(255, 255, 255)": 2
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "gauge",
+  "dark": false,
+  "fonts": {
+   "system-ui": 4
+  },
+  "sizes": {
+   "20px": 1,
+   "12px": 1,
+   "11px": 2
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "gauge",
+  "dark": true,
+  "fonts": {
+   "system-ui": 4
+  },
+  "sizes": {
+   "20px": 1,
+   "12px": 1,
+   "11px": 2
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "groupedBar",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 109
+  },
+  "sizes": {
+   "13px": 106,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 109
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "groupedBar",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 109
+  },
+  "sizes": {
+   "13px": 106,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 109
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "heatmap",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 62
+  },
+  "sizes": {
+   "13px": 62
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 62
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "heatmap",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 62
+  },
+  "sizes": {
+   "13px": 62
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 62
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "hexbin",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 11
+  },
+  "sizes": {
+   "13px": 11
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "hexbin",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 11
+  },
+  "sizes": {
+   "13px": 11
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "histogram",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 20
+  },
+  "sizes": {
+   "13px": 20
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 20
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "histogram",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 20
+  },
+  "sizes": {
+   "13px": 20
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 20
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "histogram_fit",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 14
+  },
+  "sizes": {
+   "13px": 14
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 14
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "histogram_fit",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 14
+  },
+  "sizes": {
+   "13px": 14
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 14
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "image",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "13px": 15
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "image",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 15
+  },
+  "sizes": {
+   "13px": 15
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 15
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "line",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 19
+  },
+  "sizes": {
+   "13px": 16,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 19
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "line",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 19
+  },
+  "sizes": {
+   "13px": 16,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 19
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "lollipop",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 106
+  },
+  "sizes": {
+   "13px": 106
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 106
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "lollipop",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 106
+  },
+  "sizes": {
+   "13px": 106
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 106
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "parallel",
+  "dark": false,
+  "fonts": {
+   "sans-serif": 31,
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 2
+  },
+  "sizes": {
+   "10px": 31,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 31,
+   "rgb(107, 114, 128)": 2
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "parallel",
+  "dark": true,
+  "fonts": {
+   "sans-serif": 31,
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 2
+  },
+  "sizes": {
+   "10px": 31,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 31,
+   "rgb(209, 213, 219)": 2
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "point",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 17
+  },
+  "sizes": {
+   "13px": 14,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 17
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "point",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 17
+  },
+  "sizes": {
+   "13px": 14,
+   "12px": 3
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 17
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "point_auto",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 11
+  },
+  "sizes": {
+   "13px": 11
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "point_auto",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 11
+  },
+  "sizes": {
+   "13px": 11
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "pointcloud",
+  "dark": false,
+  "fonts": {},
+  "sizes": {},
+  "fills": {},
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "pointcloud",
+  "dark": true,
+  "fonts": {},
+  "sizes": {},
+  "fills": {},
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "qq",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 12
+  },
+  "sizes": {
+   "13px": 12
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 12
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "qq",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 12
+  },
+  "sizes": {
+   "13px": 12
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 12
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "quantile_dots",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 8
+  },
+  "sizes": {
+   "13px": 8
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 8
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "quantile_dots",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 8
+  },
+  "sizes": {
+   "13px": 8
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 8
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "radar",
+  "dark": false,
+  "fonts": {
+   "system-ui": 9,
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 2
+  },
+  "sizes": {
+   "10px": 4,
+   "16px": 5,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "radar",
+  "dark": true,
+  "fonts": {
+   "system-ui": 9,
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 2
+  },
+  "sizes": {
+   "10px": 4,
+   "16px": 5,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "rangeBar",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 4
+  },
+  "sizes": {
+   "13px": 4
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "rangeBar",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 4
+  },
+  "sizes": {
+   "13px": 4
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "raster",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 14
+  },
+  "sizes": {
+   "13px": 14
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 14
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "raster",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 14
+  },
+  "sizes": {
+   "13px": 14
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 14
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "regression",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "12px": 2,
+   "13px": 11
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "regression",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "12px": 2,
+   "13px": 11
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "ridgeline",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "13px": 13
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "ridgeline",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "13px": 13
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "sankey",
+  "dark": false,
+  "fonts": {
+   "system-ui": 11
+  },
+  "sizes": {
+   "12px": 6,
+   "11px": 5
+  },
+  "fills": {
+   "rgb(0, 0, 0)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "sankey",
+  "dark": true,
+  "fonts": {
+   "system-ui": 11
+  },
+  "sizes": {
+   "12px": 6,
+   "11px": 5
+  },
+  "fills": {
+   "rgb(255, 255, 255)": 11
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "survfit",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "13px": 13
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "survfit",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 13
+  },
+  "sizes": {
+   "13px": 13
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 13
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "treemap",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 34
+  },
+  "sizes": {
+   "13px": 32,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 34
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "treemap",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 34
+  },
+  "sizes": {
+   "13px": 32,
+   "12px": 2
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 34
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "violin",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 8
+  },
+  "sizes": {
+   "13px": 8
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 8
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "violin",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 8
+  },
+  "sizes": {
+   "13px": 8
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 8
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "waffle",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 4
+  },
+  "sizes": {
+   "12px": 4
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "waffle",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 4
+  },
+  "sizes": {
+   "12px": 4
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 4
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ },
+ {
+  "type": "waterfall",
+  "dark": false,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 12
+  },
+  "sizes": {
+   "13px": 12
+  },
+  "fills": {
+   "rgb(107, 114, 128)": 12
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(255, 255, 255)"
+ },
+ {
+  "type": "waterfall",
+  "dark": true,
+  "fonts": {
+   "Roboto, -apple-system, \"system-ui\", \"Segoe UI\", sans-serif": 12
+  },
+  "sizes": {
+   "13px": 12
+  },
+  "fills": {
+   "rgb(209, 213, 219)": 12
+  },
+  "elBg": "rgba(0, 0, 0, 0)",
+  "svgBg": "rgb(30, 30, 46)"
+ }
+]
