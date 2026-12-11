@@ -3,26 +3,16 @@ export function exportToCsv(filename, rows) {
 
   function convertToCSV(objArray) {
     var array = typeof objArray !== "object" ? JSON.parse(objArray) : objArray;
-    var names = [];
-    var seen = {};
-    array.forEach(function(row) {
-      Object.keys(row).forEach(function(key) {
-        if (!seen[key]) {
-          seen[key] = true;
-          names.push(key);
-        }
-      });
-    });
+    var names = Object.keys(array[0]).toString();
+    var str = names + "\r\n";
 
-    function field(value) {
-      if (value === null || value === undefined) return "";
-      var s = String(value);
-      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-    }
-
-    var str = names.map(field).join(",") + "\r\n";
     for (var i = 0; i < array.length; i++) {
-      str += names.map(function(key) { return field(array[i][key]); }).join(",") + "\r\n";
+      var line = "";
+      for (var index in array[i]) {
+        if (line !== "") line += ",";
+        line += array[i][index];
+      }
+      str += line + "\r\n";
     }
 
     return str;
