@@ -105,7 +105,7 @@ No project source content or private data was submitted.
 
 ## Analysis overlays (#169, first tier)
 
-Scope (Ryan, 2026-10-29): "Land + #169 overlays" — team shape and player
+Scope: land + #169 overlays — team shape and player
 separation, synced with playback and event seeking, metric definitions documented
 and tested against hand-calculated values. No model-based tactical scores,
 pitch control or xG.
