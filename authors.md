@@ -31,7 +31,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/mortonanalytics/myIO/blob/v1.5.0/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/mortonanalytics/myIO/blob/main/DESCRIPTION)
 
 Morton R (2026). *myIO: Interactive Data Visualizations Using 'd3.js'*.
 R package version 1.5.0, <https://mortonanalytics.github.io/myIO/>.
