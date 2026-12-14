@@ -2,6 +2,7 @@ import { getRendererForLayer } from "../registry.js";
 import { createHoverOverlay, hideChartTooltip, removeHoverOverlay, showChartTooltip } from "../tooltip.js";
 import { layerPointRadius, resolveColor, tagName } from "../utils/responsive.js";
 import { maybeEmitCursor, maybeClearCursor } from "./linked-cursor.js";
+import { isCountMode as isTreemapCountMode } from "../renderers/TreemapRenderer.js";
 
 const HOVER_TRANSITION_MS = 300;
 
@@ -421,12 +422,14 @@ export function bindRollover(chart, layers) {
     if (typeof HTMLWidgets !== "undefined" && HTMLWidgets.shinyMode) {
       Shiny.onInputChange("myIO-" + that.element.id + "-rollover", JSON.stringify(d.data, dropCycles()));
     }
+    var title = layer.mapping.level_1 + ": " + d.data[layer.mapping.level_1];
+    var countMode = isTreemapCountMode(layer);
     showChartTooltip(that, {
       pointer: getContainerPointer(event),
-      title: { text: layer.mapping.level_1 + ": " + d.data[layer.mapping.level_1] },
+      title: { text: countMode ? title + ", " + layer.mapping.level_2 + ": " + d.data[layer.mapping.level_2] : title },
       items: [{
         color: chart.colorDiscrete(colorNode.data.id),
-        label: d.data[layer.mapping.level_2],
+        label: countMode ? "n" : d.data[layer.mapping.level_2],
         value: d.value
       }]
     });
