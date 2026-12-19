@@ -1,9 +1,42 @@
 import { resolveCSSVariables } from "./resolve-css-vars.js";
 
+// The bridge draws the plot beside the SVG. Keep the same stacking order
+// in the exported copy (background, plots, axes and annotations).
+function embedWebGL(svgNode, svgClone) {
+  var container = svgNode.parentElement;
+  if (!container) return;
+  var canvases = container.querySelectorAll(":scope > .myIO-webgl-overlay canvas");
+  if (!canvases.length) return;
+
+  var bounds = svgNode.getBoundingClientRect();
+  var background = svgClone.querySelector(":scope > rect.myIO-bg");
+  var anchor = background ? background.nextSibling : svgClone.firstChild;
+  canvases.forEach(function(canvas) {
+    if (!canvas.width || !canvas.height) return;
+    var overlay = canvas.closest(".myIO-webgl-overlay");
+    // syncOverlayGeometry writes chart coordinates before CSS scaling.
+    var geometry = ["left", "top", "width", "height"].map(function(key) {
+      return parseFloat(overlay.style[key]);
+    });
+    if (!geometry.every(Number.isFinite)) {
+      var plot = overlay.getBoundingClientRect();
+      geometry = [plot.left - bounds.left, plot.top - bounds.top, plot.width, plot.height];
+    }
+    var image = svgNode.ownerDocument.createElementNS("http://www.w3.org/2000/svg", "image");
+    ["x", "y", "width", "height"].forEach(function(key, i) {
+      image.setAttribute(key, geometry[i]);
+    });
+    image.setAttribute("preserveAspectRatio", "none");
+    image.setAttribute("href", canvas.toDataURL("image/png"));
+    svgClone.insertBefore(image, anchor);
+  });
+}
+
 export function getSVGString(svgNode) {
   var svgClone = svgNode.cloneNode(true);
   var container = svgNode.parentNode || document.body;
 
+  embedWebGL(svgNode, svgClone);
   svgClone.setAttribute("xlink", "http://www.w3.org/1999/xlink");
   if (container && typeof getComputedStyle === "function") {
     resolveCSSVariables(svgClone, container);

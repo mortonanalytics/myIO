@@ -32,7 +32,7 @@ export class WebGLLine {
     this.el.appendChild(canvas);
     this._regl = regl({
       canvas,
-      attributes: { antialias: true, preserveDrawingBuffer: false }
+      attributes: { antialias: true, preserveDrawingBuffer: true }
     });
     this._drawLine = this._regl({
       vert: `
