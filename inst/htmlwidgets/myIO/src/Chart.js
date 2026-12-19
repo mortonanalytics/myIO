@@ -9,7 +9,7 @@ import { bindRollover } from "./interactions/rollover.js";
 import { deriveChartRender, applyDerivedScales } from "./derive/chart-render.js";
 import { validateLayers } from "./derive/validate.js";
 import { transitionGrouped, transitionStacked, getGroupedDataObject } from "./renderers/groupedBarHelpers.js";
-import { syncAxes, fitLeftMargin, fitTopMargin } from "./layout/axes.js";
+import { syncAxes, fitLeftMargin, fitTopMargin, fitBottomMargin } from "./layout/axes.js";
 import { syncLegend, syncOrdinalLegendData } from "./layout/legend.js";
 import { syncReferenceLines } from "./layout/reference-lines.js";
 import { getChartHeight, initializeScaffold, renderChartTitle, updateScaffoldLayout } from "./layout/scaffold.js";
@@ -294,7 +294,8 @@ export class myIOchart {
       // Both fits have to run: || would short-circuit the second one away.
       var refitLeft = fitLeftMargin(this, state);
       var refitTop = fitTopMargin(this, state);
-      if (refitLeft || refitTop) {
+      var refitBottom = fitBottomMargin(this, state);
+      if (refitLeft || refitTop || refitBottom) {
         updateScaffoldLayout(this);
         applyDerivedScales(this, state);
         this.syncLegacyAliases();
@@ -315,6 +316,18 @@ export class myIOchart {
       }
       syncReferenceLines(this, state, options);
       syncLegend(this, state);
+      // The inline legend's row count is known only once it has rendered; a
+      // second row, or no inline legend at all, changes what the bottom margin
+      // must hold. One bounded re-fit: the redraw keeps the same row count.
+      if (fitBottomMargin(this, state)) {
+        updateScaffoldLayout(this);
+        applyDerivedScales(this, state);
+        this.syncLegacyAliases();
+        syncAxes(this, state, options);
+        this.routeLayers(this.derived.currentLayers);
+        syncReferenceLines(this, state, options);
+        syncLegend(this, state);
+      }
       bindRollover(this);
       removeBrush(this);
       if (this.config.interactions.brush && this.config.interactions.brush.enabled) {

@@ -23,6 +23,7 @@ export function syncLegend(chart, state) {
   }
 
   if (chart.options && chart.options.suppressLegend === true) {
+    chart.runtime._inlineLegendRows = 0;
     return;
   }
 
@@ -72,11 +73,14 @@ function renderInlineLegend(chart, legendData) {
   });
 
   if (!placement.inline) {
+    chart.runtime._inlineLegendRows = 0;
     setXAxisTitleLift(chart, 0);
     return;
   }
 
   var layout = computeInlineRows(labels, availableWidth, titleWidth, firstRowWidth);
+  // fitBottomMargin reserves room under the x tick labels for these rows.
+  chart.runtime._inlineLegendRows = layout.rowCount;
   // A second row runs under the centred x-axis title; lift the title so the
   // row clears it.
   setXAxisTitleLift(chart, layout.rowCount > 1 && firstRowWidth < availableWidth ? X_TITLE_LIFT_PX : 0);

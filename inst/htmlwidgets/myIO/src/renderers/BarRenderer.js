@@ -39,9 +39,9 @@ function renderVerticalBars(chart, layer) {
 
   var bars = chart.chart
     .selectAll("." + tagName("bar", chart.element.id, key))
-    .data(data);
+    .data(data, barKey(layer));
 
-  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed).attr("y", chart.yScale(0)).remove();
+  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed).attr("y", chart.yScale(0)).attr("height", 0).remove();
 
   var newBars = bars.enter()
     .append("rect")
@@ -55,7 +55,7 @@ function renderVerticalBars(chart, layer) {
     })
     .attr("y", chart.yScale(0))
     .attr("width", barSize * bandwidth - 2)
-    .attr("height", chart.yScale(0));
+    .attr("height", 0);
 
   bars.merge(newBars)
     .transition()
@@ -66,12 +66,21 @@ function renderVerticalBars(chart, layer) {
       return defineVerticalScale(chart, d, layer, bandwidth, barSize, chart.options.categoricalScale.xAxis);
     })
     .attr("y", function(d) {
-      return chart.yScale(d[layer.mapping.y_var]);
+      return chart.yScale(Math.max(0, d[layer.mapping.y_var]));
     })
     .attr("width", barSize * bandwidth - 2)
     .attr("height", function(d) {
-      return chart.height - (m.top + m.bottom) - chart.yScale(d[layer.mapping.y_var]);
+      return Math.abs(chart.yScale(d[layer.mapping.y_var]) - chart.yScale(0));
     });
+}
+
+// Bars join on their category so a sort or data update moves each bar with its
+// category instead of re-labelling bars by position.
+function barKey(layer) {
+  return function(d, i) {
+    var value = d && d[layer.mapping.x_var];
+    return value == null ? "__index_" + i : String(value);
+  };
 }
 
 function defineVerticalScale(chart, d, layer, bandwidth, barSize, scale) {
@@ -93,7 +102,7 @@ function renderHorizontalBars(chart, layer) {
 
   var bars = chart.chart
     .selectAll("." + tagName("bar", chart.element.id, key))
-    .data(data);
+    .data(data, barKey(layer));
 
   bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed).attr("width", 0).remove();
 
