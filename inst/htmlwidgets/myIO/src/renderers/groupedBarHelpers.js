@@ -1,11 +1,17 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
 import { updateYAxis } from "../layout/axes.js";
 
+// Within a series, a bar is its category: join on it so reordered or updated
+// data moves each bar with its category instead of re-labelling by position.
+function stackKey(d, i) {
+  return d && d.data ? String(d.data[0]) : "__index_" + i;
+}
+
 export function transitionGrouped(chart, data, colors, bandwidth) {
   var transitionSpeed = chart.options.transition.speed;
   updateYAxis(chart, chart.yScale);
 
-  var bars = d3.select(chart.element).selectAll(".tag-grouped-bar-g").selectAll("rect").data(function(d) { return d; });
+  var bars = d3.select(chart.element).selectAll(".tag-grouped-bar-g").selectAll("rect").data(function(d) { return d; }, stackKey);
 
   bars.exit()
     .transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed)
@@ -29,8 +35,8 @@ export function transitionGrouped(chart, data, colors, bandwidth) {
     .delay(staggerDelay(chart, 20, function(d) { return d.idx; }))
     .attr("x", function(d) { return chart.xScale(+d.data[0]) + bandwidth * d.idx; })
     .attr("width", bandwidth)
-    .attr("y", function(d) { return chart.yScale(d[1] - d[0]); })
-    .attr("height", function(d) { return chart.yScale(0) - chart.yScale(d[1] - d[0]); });
+    .attr("y", function(d) { return chart.yScale(Math.max(0, d[1] - d[0])); })
+    .attr("height", function(d) { return Math.abs(chart.yScale(d[1] - d[0]) - chart.yScale(0)); });
 }
 
 export function transitionStacked(chart, data, colors, bandwidth) {
@@ -40,7 +46,7 @@ export function transitionStacked(chart, data, colors, bandwidth) {
   yScale.domain([0, yMax * 1.1]);
   updateYAxis(chart, yScale);
 
-  var bars = d3.select(chart.element).selectAll(".tag-grouped-bar-g").selectAll("rect").data(function(d) { return d; });
+  var bars = d3.select(chart.element).selectAll(".tag-grouped-bar-g").selectAll("rect").data(function(d) { return d; }, stackKey);
 
   bars.exit()
     .transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed)

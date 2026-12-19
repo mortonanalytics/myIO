@@ -83,8 +83,9 @@ setTheme <- function(myIO, textColor = NULL, gridColor = NULL, bg = NULL,
             paste0(hints, collapse = ""), call. = FALSE)
   }
 
-  # Explicit overrides
-  values <- c(values, overrides)
+  # Explicit overrides replace same-named values; c() would keep both and the
+  # duplicate name would serialize with a `.1` suffix the engine never reads.
+  for (name in names(overrides)) values[[name]] <- overrides[[name]]
 
   myIO$x$config$theme <- list(
     mode = mode,
