@@ -1703,6 +1703,7 @@
       "mode",
       "preset",
       "overrides",
+      "theme",
       "..."
     ],
     "setTitle": [

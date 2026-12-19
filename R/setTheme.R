@@ -17,6 +17,10 @@
 #'   ignored. Default NULL.
 #' @param overrides Named list of CSS custom property overrides
 #'   (e.g., \code{list("--chart-tooltip-bg" = "#222")}).
+#' @param theme Character or NULL. Named look: \code{"modern"} (deep blue
+#'   palette, light solid horizontal grid, linear lines, compact legend, direct
+#'   line labels) or \code{"classic"} (the look before 1.6.0). Default NULL
+#'   keeps the library default.
 #' @param ... additional CSS custom property overrides; only names with a
 #'   \code{--} prefix are applied. Also accepts the deprecated \code{text_color}
 #'   and \code{grid_color} aliases for \code{textColor} and \code{gridColor}.
@@ -31,10 +35,13 @@
 #' myIO() |>
 #'   setTheme(mode = "dark", bg = "#1a1a2e")
 #'
+#' myIO() |>
+#'   setTheme(theme = "classic")
+#'
 #' @export
 setTheme <- function(myIO, textColor = NULL, gridColor = NULL, bg = NULL,
                      font = NULL, mode = NULL, preset = NULL,
-                     overrides = list(), ...) {
+                     overrides = list(), theme = NULL, ...) {
   assert_myIO(myIO)
 
   dots <- list(...)
@@ -53,6 +60,9 @@ setTheme <- function(myIO, textColor = NULL, gridColor = NULL, bg = NULL,
 
   if (!is.null(mode)) {
     check_choice(mode, c("light", "dark", "auto"), "mode", "setTheme")
+  }
+  if (!is.null(theme)) {
+    check_choice(theme, c("modern", "classic"), "theme", "setTheme")
   }
 
   # Existing behavior: named args -> theme values (with -- prefix)
@@ -88,6 +98,7 @@ setTheme <- function(myIO, textColor = NULL, gridColor = NULL, bg = NULL,
   for (name in names(overrides)) values[[name]] <- overrides[[name]]
 
   myIO$x$config$theme <- list(
+    name = theme,
     mode = mode,
     preset = preset,
     values = if (length(values) > 0) values else list()

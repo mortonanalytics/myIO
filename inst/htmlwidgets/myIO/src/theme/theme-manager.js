@@ -1,4 +1,5 @@
 import { LIGHT, DARK, PRESETS } from "./palettes.js";
+import { resolveThemeStyle, themeName } from "./themes.js";
 
 function normalizeThemeValues(values) {
   if (!values || typeof values !== "object") {
@@ -24,11 +25,12 @@ function normalizeThemeConfig(raw) {
     return { mode: null, preset: null, values: {} };
   }
 
-  if (!("mode" in raw) && !("preset" in raw) && !("values" in raw)) {
-    return { mode: null, preset: null, values: normalizeThemeValues(raw) };
+  if (!("mode" in raw) && !("preset" in raw) && !("values" in raw) && !("name" in raw)) {
+    return { name: null, mode: null, preset: null, values: normalizeThemeValues(raw) };
   }
 
   return {
+    name: raw.name || null,
     mode: raw.mode || null,
     preset: raw.preset || null,
     values: normalizeThemeValues(raw.values || {})
@@ -80,15 +82,26 @@ export class ThemeManager {
   apply(mode) {
     this.currentMode = mode;
     var palette = mode === "dark" ? DARK : LIGHT;
+    // A named theme's tokens sit between the mode palette and any preset.
+    var style = resolveThemeStyle(themeName({ theme: this.config }));
+    var themeTokens = style.tokens ? style.tokens[mode === "dark" ? "dark" : "light"] : null;
+    if (themeTokens) {
+      palette = Object.assign({}, palette, themeTokens);
+    }
 
     // Override with named preset if specified
     if (this.config.preset && PRESETS[this.config.preset]) {
       palette = PRESETS[this.config.preset];
     }
 
-    // DARK-only tokens must not outlive a switch back to light
-    for (var darkProp of Object.keys(DARK)) {
-      if (!(darkProp in palette)) this.element.style.removeProperty(darkProp);
+    // DARK-only and theme-only tokens must not outlive a switch to a palette
+    // that lacks them.
+    var owned = Object.keys(DARK);
+    if (style.tokens) {
+      owned = owned.concat(Object.keys(style.tokens.light || {}), Object.keys(style.tokens.dark || {}));
+    }
+    for (var ownedProp of owned) {
+      if (!(ownedProp in palette)) this.element.style.removeProperty(ownedProp);
     }
     for (var prop of Object.keys(palette)) {
       this.element.style.setProperty(prop, palette[prop]);
@@ -101,6 +114,7 @@ export class ThemeManager {
     }
 
     this.element.dataset.theme = mode;
+    this.element.dataset.myioTheme = style.name;
 
     for (var fn of this.listeners) {
       fn(mode);

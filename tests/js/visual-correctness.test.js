@@ -45,9 +45,16 @@ function render(config, width) {
 }
 
 function barFor(cat) {
-  return Array.from(document.querySelectorAll("rect.tag-bar-chart-vals")).find(function(node) {
+  return Array.from(document.querySelectorAll(".tag-bar-chart-vals")).find(function(node) {
     return node.__data__.cat === cat;
   });
+}
+
+// A vertical bar path runs "M x,base V ... Q x,end ...": the value-axis pixel of
+// its baseline and of its value end.
+function barSpan(node) {
+  var numbers = node.getAttribute("d").match(/-?\d+(\.\d+)?(e-?\d+)?/g).map(Number);
+  return { base: numbers[1], end: numbers[4] };
 }
 
 describe("bar correctness", function() {
@@ -61,11 +68,12 @@ describe("bar correctness", function() {
     await settle();
 
     var zero = chart.yScale(0);
-    var negative = barFor("B");
-    expect(+negative.getAttribute("y")).toBeCloseTo(zero, 6);
-    expect(+negative.getAttribute("height")).toBeCloseTo(chart.yScale(-5) - zero, 6);
-    var positive = barFor("A");
-    expect(+positive.getAttribute("y") + +positive.getAttribute("height")).toBeCloseTo(zero, 6);
+    var negative = barSpan(barFor("B"));
+    expect(negative.base).toBeCloseTo(zero, 6);
+    expect(negative.end).toBeCloseTo(chart.yScale(-5), 6);
+    var positive = barSpan(barFor("A"));
+    expect(positive.base).toBeCloseTo(zero, 6);
+    expect(positive.end).toBeCloseTo(chart.yScale(10), 6);
   });
 
   test("a re-sorted update keeps each bar element with its category", async function() {

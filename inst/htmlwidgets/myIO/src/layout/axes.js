@@ -1,5 +1,6 @@
 import { FAB_BAND_BOTTOM, TITLE_TWO_LINE_BOTTOM, getChartHeight } from "./scaffold.js";
 import { measureLabelWidth, textWidth } from "../utils/text-metrics.js";
+import { themeStyle } from "../theme/themes.js";
 
 // A -90deg rotated <text> grows from its anchor toward SMALLER x by roughly the
 // font ascent (~12px at the 13px .myIO-axis-title size), and the SVG root clips
@@ -76,6 +77,10 @@ export function renderAxes(chart, options) {
     .data([null])
     .join("g")
     .attr("class", "y-axis");
+  if (themeStyle(chart).grid.behind) {
+    yAxis.lower();
+    xAxis.lower();
+  }
   var xAxisSelection = options && options.isInitialRender ? xAxis : xAxis.transition().ease(d3.easeQuad).duration(transitionSpeed);
 
   if (chart.options.suppressAxis && chart.options.suppressAxis.xAxis === true) {
@@ -86,7 +91,10 @@ export function renderAxes(chart, options) {
     switch (chart.options.categoricalScale.xAxis) {
     case true:
       var tickLayout = categoricalTickLayout(chart);
-      var categoricalLabels = xAxisSelection
+      // Wrapped labels are rebuilt as <tspan>s, which a transition's text()
+      // would wipe on its first frame, so that layout draws without one.
+      var categoricalAxis = tickLayout.wrap ? xAxis : xAxisSelection;
+      var categoricalLabels = categoricalAxis
         .attr("transform", "translate(0," + (chartHeight - (m.top + m.bottom)) + ")")
         .call(d3.axisBottom(chart.xScale).tickFormat(tickLayout.format))
         .selectAll("text");
@@ -105,12 +113,26 @@ export function renderAxes(chart, options) {
           .attr("text-anchor", "middle")
           .attr("transform", null);
       }
+      if (tickLayout.wrap) {
+        xAxis.selectAll(".tick text").each(function(value) {
+          var lines = tickLayout.wrap[String(value)];
+          if (!lines || lines.length < 2) {
+            return;
+          }
+          var node = d3.select(this);
+          node.text(null);
+          lines.forEach(function(line, i) {
+            node.append("tspan").attr("x", 0).attr("dy", i === 0 ? "0.71em" : "1.2em").text(line);
+          });
+          node.attr("dy", null);
+        });
+      }
       break;
     case false:
       chart.runtime = chart.runtime || {};
       chart.runtime.xTickLayout = { extent: X_TICK_LEVEL_EXTENT, overhang: 0 };
       var xAxisGenerator = d3.axisBottom(chart.xScale)
-        .tickSize(-(chartHeight - (m.top + m.bottom)));
+        .tickSize(themeStyle(chart).grid.x ? -(chartHeight - (m.top + m.bottom)) : 0);
       var xTickLabels = normalizeTickLabels(chart.options.xTickLabels);
       if (xTickLabels) {
         xAxisGenerator
@@ -158,7 +180,7 @@ export function updateYAxis(chart, yScale, yAxisSelection, options) {
     return;
   }
 
-  var yAxisGenerator = d3.axisLeft(yScale).tickSize(-(chart.width - (chart.margin.right + chart.margin.left)));
+  var yAxisGenerator = d3.axisLeft(yScale).tickSize(themeStyle(chart).grid.y ? -(chart.width - (chart.margin.right + chart.margin.left)) : 0);
   var yTickLabels = normalizeTickLabels(chart.options.yTickLabels);
   if (yTickLabels && typeof yScale.invert === "function") {
     var yDomain = yScale.domain();
@@ -245,7 +267,7 @@ export function fitLeftMargin(chart, state) {
   var widest = 0;
   var stashed = chart.runtime && chart.runtime.yTickText;
   if (stashed && stashed.length > 0) {
-    widest = measureLabelWidth(chart.plot, stashed, "13px", "y-label");
+    widest = measureLabelWidth(chart.plot, stashed, themeStyle(chart).tickFontSize + "px", "y-label");
   } else {
     chart.plot.selectAll(".y-axis .tick text").each(function() {
       var w = textWidth(this, this.textContent);
@@ -310,32 +332,56 @@ export function fitTopMargin(chart, state) {
   return true;
 }
 
-// Measures the category labels against their band and decides: level when the
-// widest fits, otherwise rotated, and trimmed when rotation alone would take more
-// than X_TICK_MAX_SHARE of the chart height. Stashes the vertical extent and the
-// first label's overhang past the plot's left edge for the margin fits.
+// Lays out the category labels against their band. The "rotate" strategy keeps
+// a label set level when the widest fits and otherwise rotates it. The "fit"
+// strategy measures, then wraps onto two lines, then abbreviates the second
+// line, and rotates only when a label would keep fewer than FIT_MIN_CHARS. A
+// rotated set is trimmed when it would take more than X_TICK_MAX_SHARE of the
+// chart height. Stashes the vertical extent and the first label's overhang past
+// the plot's left edge for the margin fits.
+var FIT_MIN_CHARS = 4;
+
 function categoricalTickLayout(chart) {
+  var style = themeStyle(chart);
+  var font = style.tickFontSize + "px";
+  var line = Math.round(style.tickFontSize * 1.23);
   var domain = typeof chart.xScale.domain === "function" ? chart.xScale.domain() : [];
   var labels = domain.map(function(value) { return String(value); });
   var plotWidth = chart.width - (chart.margin.left + chart.margin.right);
   var band = labels.length > 0 ? plotWidth / labels.length : plotWidth;
-  var widest = labels.length > 0 ? measureLabelWidth(chart.plot, labels, "13px", "x-label") : 0;
-  var layout = { rotate: false, format: null, extent: X_TICK_LEVEL_EXTENT, overhang: 0 };
+  var room = band - X_TICK_BAND_PAD;
+  var width = function(text) { return measureLabelWidth(chart.plot, [text], font, "x-label"); };
+  var widest = labels.length > 0 ? measureLabelWidth(chart.plot, labels, font, "x-label") : 0;
+  var layout = { rotate: false, wrap: null, format: null, extent: X_TICK_OFFSET + line, overhang: 0 };
 
-  if (widest > band - X_TICK_BAND_PAD) {
+  if (widest > room && style.categoryLabels === "fit") {
+    var wrapped = {};
+    var fits = labels.every(function(label) {
+      var lines = wrapLabel(label, room, width);
+      wrapped[label] = lines;
+      return lines !== null;
+    });
+    if (fits) {
+      layout.wrap = wrapped;
+      layout.extent = X_TICK_OFFSET + line * 2;
+      layout.format = function(value) { return joinLines(wrapped[String(value)], value); };
+    }
+  }
+
+  if (widest > room && !layout.wrap) {
     var sin = Math.sin(X_TICK_ANGLE * Math.PI / 180);
     var cos = Math.cos(X_TICK_ANGLE * Math.PI / 180);
-    var budget = Math.max(X_TICK_LEVEL_EXTENT, X_TICK_MAX_SHARE * getChartHeight(chart));
-    var maxWidth = Math.max(0, (budget - X_TICK_OFFSET - X_TICK_LINE * cos) / sin - X_TICK_ROTATED_NUDGE);
+    var budget = Math.max(X_TICK_OFFSET + line, X_TICK_MAX_SHARE * getChartHeight(chart));
+    var maxWidth = Math.max(0, (budget - X_TICK_OFFSET - line * cos) / sin - X_TICK_ROTATED_NUDGE);
     var shown = {};
     labels.forEach(function(label) {
-      shown[label] = trimToWidth(chart.plot, label, maxWidth);
+      shown[label] = trimToWidth(chart.plot, label, maxWidth, font);
     });
-    var shownWidest = measureLabelWidth(chart.plot, labels.map(function(label) { return shown[label]; }), "13px", "x-label");
-    var firstWidth = labels.length > 0 ? measureLabelWidth(chart.plot, [shown[labels[0]]], "13px", "x-label") : 0;
+    var shownWidest = measureLabelWidth(chart.plot, labels.map(function(label) { return shown[label]; }), font, "x-label");
+    var firstWidth = labels.length > 0 ? width(shown[labels[0]]) : 0;
     layout.rotate = true;
     layout.format = function(value) { var key = String(value); return key in shown ? shown[key] : key; };
-    layout.extent = Math.ceil(X_TICK_OFFSET + (shownWidest + X_TICK_ROTATED_NUDGE) * sin + X_TICK_LINE * cos);
+    layout.extent = Math.ceil(X_TICK_OFFSET + (shownWidest + X_TICK_ROTATED_NUDGE) * sin + line * cos);
     layout.overhang = Math.ceil((firstWidth + X_TICK_ROTATED_NUDGE) * cos - band / 2);
   }
 
@@ -344,12 +390,59 @@ function categoricalTickLayout(chart) {
   return layout;
 }
 
-function trimToWidth(parent, label, maxWidth) {
-  if (measureLabelWidth(parent, [label], "13px", "x-label") <= maxWidth) {
+// Greedy two-line word wrap within `room` px; a line that still overflows is
+// abbreviated with an ellipsis. Null when a line would keep fewer than
+// FIT_MIN_CHARS characters, which sends the label set on to rotation.
+function wrapLabel(label, room, width) {
+  if (width(label) <= room) {
+    return [label];
+  }
+  var words = label.split(/\s+/);
+  var first = words[0];
+  var i = 1;
+  while (i < words.length && width(first + " " + words[i]) <= room) {
+    first += " " + words[i];
+    i++;
+  }
+  if (width(first) > room) {
+    first = abbreviate(first, room, width);
+    if (first === null) {
+      return null;
+    }
+  }
+  var second = words.slice(i).join(" ");
+  if (!second) {
+    return [first];
+  }
+  if (width(second) > room) {
+    second = abbreviate(second, room, width);
+    if (second === null) {
+      return null;
+    }
+  }
+  return [first, second];
+}
+
+// Trims `text` with an ellipsis to fit `room`; null when that would leave fewer
+// than FIT_MIN_CHARS characters.
+function abbreviate(text, room, width) {
+  var trimmed = text;
+  while (trimmed.length > FIT_MIN_CHARS && width(trimmed + "…") > room) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return width(trimmed + "…") > room ? null : trimmed.trimEnd() + "…";
+}
+
+function joinLines(lines, value) {
+  return lines ? lines.join(" ") : String(value);
+}
+
+function trimToWidth(parent, label, maxWidth, font) {
+  if (measureLabelWidth(parent, [label], font, "x-label") <= maxWidth) {
     return label;
   }
   var trimmed = label;
-  while (trimmed.length > 1 && measureLabelWidth(parent, [trimmed + "…"], "13px", "x-label") > maxWidth) {
+  while (trimmed.length > 1 && measureLabelWidth(parent, [trimmed + "…"], font, "x-label") > maxWidth) {
     trimmed = trimmed.slice(0, -1);
   }
   return trimmed + "…";

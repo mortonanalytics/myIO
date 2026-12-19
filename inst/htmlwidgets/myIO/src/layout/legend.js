@@ -1,3 +1,4 @@
+import { themeStyle } from "../theme/themes.js";
 import { renderSheetLegend } from "../interactions/bottom-sheet.js";
 import { toggleLayerVisibility, toggleOrdinalSegment } from "../interactions/legend-toggles.js";
 import { buildLegendData, buildOrdinalLegendData, resolveLegendTitle } from "./legend-data.js";
@@ -63,13 +64,15 @@ function renderInlineLegend(chart, legendData) {
   var firstRowWidth = legendFirstRowWidth(chart);
   var titleText = legendTitleText(resolveLegendTitle(chart, legendData));
   var titleWidth = estimateTitleWidth(titleText);
+  var compact = themeStyle(chart).legend.compact;
   var placement = resolveLegendPlacement({
     type: legendData && legendData.type,
     labels: labels,
     suppressLegend: !!(chart.options && chart.options.suppressLegend === true),
     availableWidth: availableWidth,
     titleWidth: titleWidth,
-    firstRowWidth: firstRowWidth
+    firstRowWidth: firstRowWidth,
+    compact: compact
   });
 
   if (!placement.inline) {
@@ -78,7 +81,7 @@ function renderInlineLegend(chart, legendData) {
     return;
   }
 
-  var layout = computeInlineRows(labels, availableWidth, titleWidth, firstRowWidth);
+  var layout = computeInlineRows(labels, availableWidth, titleWidth, firstRowWidth, compact);
   // fitBottomMargin reserves room under the x tick labels for these rows.
   chart.runtime._inlineLegendRows = layout.rowCount;
   // A second row runs under the centred x-axis title; lift the title so the
@@ -105,7 +108,7 @@ function renderInlineLegend(chart, legendData) {
     var label = labels[index];
     var position = layout.positions[index];
     var isOff = item.visible === false;
-    var itemWidth = estimateItemWidth(label);
+    var itemWidth = estimateItemWidth(label, compact);
 
     var itemGroup = g.append("g")
       .attr("class", "myIO-inline-legend-item")
@@ -140,17 +143,18 @@ function renderInlineLegend(chart, legendData) {
       .attr("height", 20)
       .attr("fill", "transparent");
 
+    var swatch = compact ? 8 : 10;
     itemGroup.append("rect")
-      .attr("width", 10)
-      .attr("height", 10)
-      .attr("rx", 2)
-      .attr("y", -9)
+      .attr("width", swatch)
+      .attr("height", swatch)
+      .attr("rx", compact ? swatch / 2 : 2)
+      .attr("y", compact ? -8 : -9)
       .attr("fill", Array.isArray(item.color) ? item.color[0] : (item.color || "#6b7280"))
       .style("opacity", isOff ? 0.35 : 1);
 
     itemGroup.append("text")
       .attr("class", "myIO-inline-legend-label")
-      .attr("x", 15)
+      .attr("x", compact ? 12 : 15)
       .attr("y", 0)
       .style("opacity", isOff ? 0.45 : 1)
       .text(label.length > 24 ? label.substring(0, 21) + "..." : label);

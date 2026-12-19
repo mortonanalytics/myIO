@@ -187,6 +187,49 @@
   display: none;
 }
 
+/* modern theme (src/theme/themes.js): quieter ticks and grid, a stronger
+   title, direct line labels and low-key chart controls. */
+.myIO-end-label {
+  font-family: var(--chart-font);
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--chart-text-color);
+}
+
+[data-myio-theme="modern"] .myIO-chart-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[data-myio-theme="modern"] .x-label,
+[data-myio-theme="modern"] .y-label {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-myio-theme="modern"] .myIO-axis-title {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+[data-myio-theme="modern"] .x-grid,
+[data-myio-theme="modern"] .y-grid {
+  stroke-dasharray: none;
+}
+
+[data-myio-theme="modern"] .myIO-fab {
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.55;
+}
+
+[data-myio-theme="modern"]:hover .myIO-fab,
+[data-myio-theme="modern"]:focus-within .myIO-fab {
+  opacity: 1;
+  background: var(--chart-button-hover-bg);
+}
+
 .toolTip {
   pointer-events: none;
   position: absolute;

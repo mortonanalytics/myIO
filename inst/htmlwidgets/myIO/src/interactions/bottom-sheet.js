@@ -1,3 +1,4 @@
+import { themeStyle } from "../theme/themes.js";
 import { BUTTON_LABELS, handleAction, iconDownload, iconImage, iconLayers, iconLegend, iconPercent, iconPDF, iconClipboard } from "./buttons.js";
 import { buildLegendData, resolveLegendTitle } from "../layout/legend-data.js";
 import {
@@ -492,7 +493,8 @@ function sheetLegendPlacement(chart) {
     suppressLegend: !!(chart.options && chart.options.suppressLegend === true),
     availableWidth: legendAvailableWidth(chart),
     firstRowWidth: legendFirstRowWidth(chart),
-    titleWidth: estimateTitleWidth(resolveLegendTitle(chart, legendData))
+    titleWidth: estimateTitleWidth(resolveLegendTitle(chart, legendData)),
+    compact: themeStyle(chart).legend.compact
   });
 }
 

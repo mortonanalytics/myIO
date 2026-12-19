@@ -1,3 +1,5 @@
+import { themeStyle } from "../theme/themes.js";
+
 const MOBILE_BREAKPOINT = 600;
 
 export function isMobile(chart) {
@@ -12,6 +14,12 @@ export function pointRadius(chart) {
   return responsiveValue(chart, 5, 3);
 }
 
+// Radius of the markers drawn on line vertices: the theme's, else pointRadius.
+export function markerRadius(chart) {
+  var r = themeStyle(chart).markers.radius;
+  return r ? responsiveValue(chart, r[0], r[1]) : pointRadius(chart);
+}
+
 // A point layer's radius: options.pointRadius when given, else the chart's.
 export function layerPointRadius(chart, layer) {
   var r = layer && layer.options ? +layer.options.pointRadius : NaN;
@@ -19,7 +27,8 @@ export function layerPointRadius(chart, layer) {
 }
 
 export function strokeWidth(chart) {
-  return responsiveValue(chart, 3, 1);
+  var width = themeStyle(chart).lineWidth;
+  return responsiveValue(chart, width[0], width[1]);
 }
 
 export function tagName(type, elementId, label) {
@@ -32,4 +41,14 @@ export function isColorSchemeActive(chart) {
 
 export function resolveColor(chart, colorKeyValue, fallback) {
   return isColorSchemeActive(chart) ? chart.derived.colorDiscrete(colorKeyValue) : fallback;
+}
+
+// The curve for a line or area: an explicit curveType wins ("stepAfter",
+// "linear", or "monotone" to opt into smoothing), else the theme's default.
+// `vertical` areas interpolate along y.
+export function curveFor(chart, curveType, vertical) {
+  var kind = curveType || themeStyle(chart).curve;
+  if (kind === "stepAfter") return d3.curveStepAfter;
+  if (kind === "linear") return d3.curveLinear;
+  return vertical ? d3.curveMonotoneY : d3.curveMonotoneX;
 }
