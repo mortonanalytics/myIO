@@ -1,0 +1,25 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  chart-types: chart-types.html
+  articles/crosstalk-linking: crosstalk-linking.html
+  articles/gallery: gallery.html
+  articles/getting-started: getting-started.html
+  large-data-linking: large-data-linking.html
+  llm-tool-calling: llm-tool-calling.html
+  mydar-walks: mydar-walks.html
+  plotly-migration: plotly-migration.html
+  articles/sequential-storytelling: sequential-storytelling.html
+  shiny-integration: shiny-integration.html
+  articles/shiny-interactions: shiny-interactions.html
+  sparklines: sparklines.html
+  articles/theme-gallery: theme-gallery.html
+  transforms-and-theming: transforms-and-theming.html
+  articles/troubleshooting: troubleshooting.html
+  articles/webr-quarto-live: webr-quarto-live.html
+  why-myio: why-myio.html
+last_built: 2026-12-19T04:47Z
+urls:
+  reference: https://mortonanalytics.github.io/myIO/reference
+  article: https://mortonanalytics.github.io/myIO/articles
