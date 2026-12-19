@@ -1,5 +1,6 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
-import { pointRadius, resolveColor, strokeWidth, tagName } from "../utils/responsive.js";
+import { curveFor, markerRadius, resolveColor, strokeWidth, tagName } from "../utils/responsive.js";
+import { themeStyle } from "../theme/themes.js";
 
 export class LineRenderer {
   static type = "line";
@@ -14,7 +15,7 @@ export class LineRenderer {
     var transitionSpeed = chart.options.transition.speed;
 
     var valueLine = d3.line()
-      .curve(lineCurve(layer.options && layer.options.curveType))
+      .curve(curveFor(chart, layer.options && layer.options.curveType))
       .x(function(d) {
         return chart.xScale(d[layer.mapping.x_var]);
       })
@@ -51,9 +52,10 @@ export class LineRenderer {
       .attr("d", valueLine);
 
     var fittingTransforms = ["lm", "loess", "polynomial", "smooth"];
-    var showPoints = !(layer.options && layer.options.showPoints === false);
-    if (showPoints && fittingTransforms.indexOf(layer.transform) === -1) {
+    if (showMarkers(chart, layer) && fittingTransforms.indexOf(layer.transform) === -1) {
       this.renderPoints(chart, layer);
+    } else {
+      chart.chart.selectAll("." + tagName("point", chart.element.id, layer.label)).remove();
     }
   }
 
@@ -70,7 +72,7 @@ export class LineRenderer {
       .transition()
       .ease(easingFor(chart, d3.easeQuad))
       .duration(transitionSpeed)
-      .attr("r", pointRadius(chart))
+      .attr("r", markerRadius(chart))
       .style("fill", function(d) {
         return resolveColor(chart, d[layer.mapping.group], layer.color);
       })
@@ -83,7 +85,7 @@ export class LineRenderer {
 
     points.enter()
       .append("circle")
-      .attr("r", pointRadius(chart))
+      .attr("r", markerRadius(chart))
       .style("fill", function(d) {
         return resolveColor(chart, d[layer.mapping.group], layer.color);
       })
@@ -112,10 +114,18 @@ export class LineRenderer {
   }
 }
 
-// curveType "stepAfter" for step functions and "linear" for paths whose x is
-// not monotone (a walk track); otherwise a monotone-x curve.
-function lineCurve(curveType) {
-  if (curveType === "stepAfter") return d3.curveStepAfter;
-  if (curveType === "linear") return d3.curveLinear;
-  return d3.curveMonotoneX;
+// An explicit showPoints wins. Otherwise the theme decides: "always" marks every
+// vertex; "auto" marks them only when they sit at least markers.minSpacing px
+// apart, and dense lines get their markers from the hover overlay instead.
+function showMarkers(chart, layer) {
+  if (layer.options && typeof layer.options.showPoints === "boolean") {
+    return layer.options.showPoints;
+  }
+  var markers = themeStyle(chart).markers;
+  if (markers.mode !== "auto") {
+    return true;
+  }
+  var n = Array.isArray(layer.data) ? layer.data.length : 0;
+  var plotWidth = chart.width - (chart.margin.left + chart.margin.right);
+  return n <= 1 || plotWidth / (n - 1) >= markers.minSpacing;
 }

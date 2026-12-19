@@ -92,6 +92,12 @@ test_that("an override of a named argument replaces it and serializes once", {
   expect_true(grepl('"--chart-text-color":"#222222"', json, fixed = TRUE))
 })
 
+test_that("setTheme(theme =) names the look and rejects unknown names", {
+  w <- setTheme(myIO(), theme = "classic")
+  expect_equal(w$x$config$theme$name, "classic")
+  expect_error(setTheme(myIO(), theme = "retro-ish"))
+})
+
 test_that("mode + named args combine", {
   w <- setTheme(myIO(), mode = "dark", bg = "#000")
   expect_equal(w$x$config$theme$mode, "dark")

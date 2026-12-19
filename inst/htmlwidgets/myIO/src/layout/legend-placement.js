@@ -7,8 +7,12 @@
 export var MAX_INLINE_ITEMS = 10;
 export var MAX_INLINE_ROWS = 2;
 
-export function estimateItemWidth(label) {
-  return Math.min(190, 46 + String(label).length * 7);
+// A compact item (theme legend.compact) has a smaller swatch and tighter
+// spacing; legend.js draws it to the same measure.
+export function estimateItemWidth(label, compact) {
+  return compact
+    ? Math.min(170, 30 + String(label).length * 6.5)
+    : Math.min(190, 46 + String(label).length * 7);
 }
 
 export var TITLE_GAP = 12;
@@ -92,7 +96,7 @@ export function legendFirstRowWidth(chart) {
 // Greedy row packing of legend items. Returns { rowCount, positions } where
 // positions[i] = { row, x } for labels[i], or null when the layout cannot fit:
 // a third row would be needed, or any single item alone overflows the width.
-export function computeInlineRows(labels, availableWidth, titleWidth, firstRowWidth) {
+export function computeInlineRows(labels, availableWidth, titleWidth, firstRowWidth, compact) {
   if (!Array.isArray(labels) || labels.length === 0 || !(availableWidth > 0)) {
     return null;
   }
@@ -112,7 +116,7 @@ export function computeInlineRows(labels, availableWidth, titleWidth, firstRowWi
   var cursor = lead;
 
   for (var i = 0; i < labels.length; i++) {
-    var width = estimateItemWidth(labels[i]);
+    var width = estimateItemWidth(labels[i], compact);
     if (width > availableWidth) {
       return null;
     }
@@ -161,7 +165,7 @@ export function resolveLegendPlacement(opts) {
     return { inline: false, panel: true, reason: "too-many-items" };
   }
   if (computeInlineRows(labels, options.availableWidth, options.titleWidth || 0,
-                        options.firstRowWidth) === null) {
+                        options.firstRowWidth, options.compact) === null) {
     return { inline: false, panel: true, reason: "too-narrow" };
   }
   return { inline: true, panel: false, reason: "inline-active" };

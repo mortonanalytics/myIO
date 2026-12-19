@@ -1,5 +1,6 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
 import { resolveColor, tagName } from "../utils/responsive.js";
+import { themeStyle } from "../theme/themes.js";
 
 export class BarRenderer {
   static type = "bar";
@@ -33,44 +34,41 @@ function renderVerticalBars(chart, layer) {
   var m = chart.margin;
   var data = layer.data;
   var key = layer.label;
-  var barSize = layer.options.barSize == "small" ? 0.5 : 1;
-  var bandwidth = chart.options.categoricalScale.xAxis == true ? (chart.width - (m.left + m.right)) / chart.x_banded.length : Math.min(100, (chart.width - (chart.margin.right + chart.margin.left)) / layer.data.length);
+  var categorical = chart.options.categoricalScale.xAxis == true;
+  var bandwidth = categorical ? (chart.width - (m.left + m.right)) / chart.x_banded.length : Math.min(100, (chart.width - (chart.margin.right + chart.margin.left)) / layer.data.length);
+  var geometry = barGeometry(chart, layer, bandwidth);
   var transitionSpeed = chart.options.transition.speed;
+  var base = chart.yScale(0);
+
+  function start(d) {
+    var x = chart.xScale(d[layer.mapping.x_var]);
+    return categorical ? x + geometry.inset : x - geometry.thickness / 2 - geometry.gap / 2;
+  }
 
   var bars = chart.chart
     .selectAll("." + tagName("bar", chart.element.id, key))
     .data(data, barKey(layer));
 
-  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed).attr("y", chart.yScale(0)).attr("height", 0).remove();
+  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed)
+    .attr("d", function(d) { return barPath(false, start(d), geometry.thickness, base, base, geometry.radius); })
+    .remove();
 
   var newBars = bars.enter()
-    .append("rect")
+    .append("path")
     .attr("class", tagName("bar", chart.element.id, key))
     .attr("clip-path", "url(#" + chart.element.id + "clip)")
     .style("fill", function(d) {
       return resolveColor(chart, d[layer.mapping.x_var], layer.color);
     })
-    .attr("x", function(d) {
-      return defineVerticalScale(chart, d, layer, bandwidth, barSize, chart.options.categoricalScale.xAxis);
-    })
-    .attr("y", chart.yScale(0))
-    .attr("width", barSize * bandwidth - 2)
-    .attr("height", 0);
+    .attr("d", function(d) { return barPath(false, start(d), geometry.thickness, base, base, geometry.radius); });
 
   bars.merge(newBars)
     .transition()
     .ease(easingFor(chart, d3.easeQuadOut))
     .duration(transitionSpeed)
     .delay(staggerDelay(chart, 20))
-    .attr("x", function(d) {
-      return defineVerticalScale(chart, d, layer, bandwidth, barSize, chart.options.categoricalScale.xAxis);
-    })
-    .attr("y", function(d) {
-      return chart.yScale(Math.max(0, d[layer.mapping.y_var]));
-    })
-    .attr("width", barSize * bandwidth - 2)
-    .attr("height", function(d) {
-      return Math.abs(chart.yScale(d[layer.mapping.y_var]) - chart.yScale(0));
+    .attr("d", function(d) {
+      return barPath(false, start(d), geometry.thickness, base, chart.yScale(d[layer.mapping.y_var]), geometry.radius);
     });
 }
 
@@ -83,58 +81,73 @@ function barKey(layer) {
   };
 }
 
-function defineVerticalScale(chart, d, layer, bandwidth, barSize, scale) {
-  switch (scale) {
-    case true:
-      return barSize == 1 ? chart.xScale(d[layer.mapping.x_var]) : chart.xScale(d[layer.mapping.x_var]) + bandwidth / 4;
-    default:
-      return barSize == 1 ? chart.xScale(d[layer.mapping.x_var]) - bandwidth / 2 : chart.xScale(d[layer.mapping.x_var]) - bandwidth / 4;
+// Thickness and placement of a bar within its band. The theme's padding is the
+// share of the band left empty (split evenly on both sides); `gap` is a fixed px
+// trim; barSize "small" halves the bar and keeps it centred.
+export function barGeometry(chart, layer, bandwidth) {
+  var bar = themeStyle(chart).bar;
+  var fraction = (layer.options && layer.options.barSize == "small" ? 0.5 : 1) * (1 - bar.padding);
+  return {
+    thickness: Math.max(0, fraction * bandwidth - bar.gap),
+    inset: bandwidth * (1 - fraction) / 2,
+    gap: bar.gap,
+    radius: bar.radius
+  };
+}
+
+// A bar from `base` to `end` along the value axis, `thick` px wide from `pos`
+// along the category axis. Only the two corners at the value end are rounded,
+// by at most half the thickness or the bar's length. The command sequence is the
+// same for every bar so transitions interpolate the numbers.
+export function barPath(horizontal, pos, thick, base, end, radius) {
+  var length = Math.abs(end - base);
+  var r = Math.max(0, Math.min(radius || 0, thick / 2, length));
+  var dir = end < base ? -1 : 1;
+  var inner = end - dir * r;
+  if (horizontal) {
+    return "M" + base + "," + pos + "H" + inner + "Q" + end + "," + pos + " " + end + "," + (pos + r) +
+      "V" + (pos + thick - r) + "Q" + end + "," + (pos + thick) + " " + inner + "," + (pos + thick) + "H" + base + "Z";
   }
+  return "M" + pos + "," + base + "V" + inner + "Q" + pos + "," + end + " " + (pos + r) + "," + end +
+    "H" + (pos + thick - r) + "Q" + (pos + thick) + "," + end + " " + (pos + thick) + "," + inner + "V" + base + "Z";
 }
 
 function renderHorizontalBars(chart, layer) {
   var m = chart.margin;
   var data = layer.data;
   var key = layer.label;
-  var barSize = layer.options.barSize == "small" ? 0.5 : 1;
   var bandwidth = chart.options.categoricalScale.yAxis == true ? (chart.height - (m.top + m.bottom)) / layer.data.length : Math.min(100, (chart.height - (chart.margin.top + chart.margin.bottom)) / layer.data.length);
+  var geometry = barGeometry(chart, layer, bandwidth);
   var transitionSpeed = chart.options.transition.speed;
+  var base = chart.xScale(0);
+
+  function start(d) {
+    return chart.yScale(d[layer.mapping.x_var]) + geometry.inset;
+  }
 
   var bars = chart.chart
     .selectAll("." + tagName("bar", chart.element.id, key))
     .data(data, barKey(layer));
 
-  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed).attr("width", 0).remove();
+  bars.exit().transition().ease(easingFor(chart, d3.easeQuadIn)).duration(transitionSpeed)
+    .attr("d", function(d) { return barPath(true, start(d), geometry.thickness, base, base, geometry.radius); })
+    .remove();
 
   var newBars = bars.enter()
-    .append("rect")
+    .append("path")
     .attr("class", tagName("bar", chart.element.id, key))
     .attr("clip-path", "url(#" + chart.element.id + "clip)")
     .style("fill", function(d) {
       return resolveColor(chart, d[layer.mapping.x_var], layer.color);
     })
-    .attr("y", function(d) {
-      return barSize == 1 ? chart.yScale(d[layer.mapping.x_var]) : chart.yScale(d[layer.mapping.x_var]) + bandwidth / 4;
-    })
-    .attr("x", function(d) {
-      return chart.xScale(Math.min(0, d[layer.mapping.y_var]));
-    })
-    .attr("height", barSize * bandwidth - 2)
-    .attr("width", 0);
+    .attr("d", function(d) { return barPath(true, start(d), geometry.thickness, base, base, geometry.radius); });
 
   bars.merge(newBars)
     .transition()
     .ease(easingFor(chart, d3.easeQuadOut))
     .duration(transitionSpeed)
     .delay(staggerDelay(chart, 20))
-    .attr("y", function(d) {
-      return barSize == 1 ? chart.yScale(d[layer.mapping.x_var]) : chart.yScale(d[layer.mapping.x_var]) + bandwidth / 4;
-    })
-    .attr("x", function(d) {
-      return chart.xScale(Math.min(0, d[layer.mapping.y_var]));
-    })
-    .attr("height", barSize * bandwidth - 2)
-    .attr("width", function(d) {
-      return Math.abs(chart.xScale(d[layer.mapping.y_var]) - chart.xScale(0));
+    .attr("d", function(d) {
+      return barPath(true, start(d), geometry.thickness, base, chart.xScale(d[layer.mapping.y_var]), geometry.radius);
     });
 }

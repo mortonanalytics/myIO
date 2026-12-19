@@ -1,5 +1,5 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
-import { resolveColor, tagName } from "../utils/responsive.js";
+import { curveFor, resolveColor, tagName } from "../utils/responsive.js";
 
 export class AreaRenderer {
   static type = "area";
@@ -18,13 +18,13 @@ export class AreaRenderer {
     var valueArea;
     if (isVertical) {
       valueArea = d3.area()
-        .curve(d3.curveMonotoneY)
+        .curve(curveFor(chart, layer.options && layer.options.curveType, true))
         .y(function(d) { return chart.yScale(d[layer.mapping.y_var]); })
         .x0(function(d) { return chart.xScale(d[layer.mapping.low_x]); })
         .x1(function(d) { return chart.xScale(d[layer.mapping.high_x]); });
     } else {
       valueArea = d3.area()
-        .curve(layer.options && layer.options.curveType === "stepAfter" ? d3.curveStepAfter : d3.curveMonotoneX)
+        .curve(curveFor(chart, layer.options && layer.options.curveType))
         .x(function(d) { return chart.xScale(d[layer.mapping.x_var]); })
         .y0(function(d) { return chart.yScale(d[layer.mapping.low_y]); })
         .y1(function(d) { return chart.yScale(d[layer.mapping.high_y]); });

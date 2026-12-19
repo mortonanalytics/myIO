@@ -10,6 +10,7 @@ import { deriveChartRender, applyDerivedScales } from "./derive/chart-render.js"
 import { validateLayers } from "./derive/validate.js";
 import { transitionGrouped, transitionStacked, getGroupedDataObject } from "./renderers/groupedBarHelpers.js";
 import { syncAxes, fitLeftMargin, fitTopMargin, fitBottomMargin } from "./layout/axes.js";
+import { fitRightMargin, syncEndLabels } from "./layout/end-labels.js";
 import { syncLegend, syncOrdinalLegendData } from "./layout/legend.js";
 import { syncReferenceLines } from "./layout/reference-lines.js";
 import { getChartHeight, initializeScaffold, renderChartTitle, updateScaffoldLayout } from "./layout/scaffold.js";
@@ -18,6 +19,7 @@ import { addFAB, closePanel, openPanel } from "./interactions/bottom-sheet.js";
 import { linearRegression } from "./utils/math.js";
 import { tagName } from "./utils/responsive.js";
 import { ThemeManager } from "./theme/theme-manager.js";
+import { applyThemePalette } from "./theme/themes.js";
 import { FacetController } from "./layout/facet-controller.js";
 import { applyARIA } from "./a11y/aria.js";
 import { KeyboardNavigator } from "./a11y/keyboard-nav.js";
@@ -187,6 +189,7 @@ export class myIOchart {
   }
 
   initialize() {
+    applyThemePalette(this.config);
     this.derived.currentLayers = this.config.layers;
     this.syncLegacyAliases();
     this.themeManager = new ThemeManager(this.dom.element, this.config);
@@ -295,7 +298,8 @@ export class myIOchart {
       var refitLeft = fitLeftMargin(this, state);
       var refitTop = fitTopMargin(this, state);
       var refitBottom = fitBottomMargin(this, state);
-      if (refitLeft || refitTop || refitBottom) {
+      var refitRight = fitRightMargin(this, state);
+      if (refitLeft || refitTop || refitBottom || refitRight) {
         updateScaffoldLayout(this);
         applyDerivedScales(this, state);
         this.syncLegacyAliases();
@@ -328,6 +332,7 @@ export class myIOchart {
         syncReferenceLines(this, state, options);
         syncLegend(this, state);
       }
+      syncEndLabels(this);
       bindRollover(this);
       removeBrush(this);
       if (this.config.interactions.brush && this.config.interactions.brush.enabled) {
@@ -551,6 +556,7 @@ export class myIOchart {
   updateChart(newConfig) {
     const oldLabels = this.derived.layerIndex || [];
     this.config = newConfig;
+    applyThemePalette(this.config);
     this.derived.currentLayers = this.config.layers;
     this.syncLegacyAliases();
     const newLabels = this.config.layers.map(function(layer) { return layer.label; });

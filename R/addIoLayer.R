@@ -58,6 +58,10 @@ addIoLayer <- function(myIO,
   }
 
   existing_layers <- myIO$x$config$layers
+  # Every colour this call defaults comes from the palette; mark those layers so
+  # a theme with its own palette (the engine's applyThemePalette) can recolour
+  # them without touching colours the user passed.
+  auto_color <- is.null(color)
 
   if (is.null(data)) {
     data <- myIO$x$data
@@ -65,7 +69,8 @@ addIoLayer <- function(myIO,
   data <- ensure_source_key(data)
 
   if (inherits(data, "grouped_df")) {
-    return(expand_grouped_df(myIO, type, color, label, data, mapping, transform, options))
+    return(mark_auto_color(expand_grouped_df(myIO, type, color, label, data, mapping, transform, options),
+                           length(existing_layers), auto_color))
   }
 
   validate_layer_inputs(type, transform, mapping, label, data, existing_layers)
@@ -145,7 +150,7 @@ addIoLayer <- function(myIO,
         ))
       )
     }
-    return(myIO)
+    return(mark_auto_color(myIO, length(existing_layers), auto_color))
   }
 
   transform_fn <- get_transform(transform)
@@ -164,7 +169,7 @@ addIoLayer <- function(myIO,
         options = options, transform = transform, layer_id = layer_id, order = 1L
       ))
     )
-    return(myIO)
+    return(mark_auto_color(myIO, length(existing_layers), auto_color))
   }
 
   if (length(grep("group", names(mapping))) == 0 || groups_in_renderer) {
@@ -192,7 +197,7 @@ addIoLayer <- function(myIO,
         order = 1L
       ))
     )
-    return(myIO)
+    return(mark_auto_color(myIO, length(existing_layers), auto_color))
   }
 
   myIO$x$config$layers <- c(
@@ -200,6 +205,17 @@ addIoLayer <- function(myIO,
     build_grouped_layers(data, mapping, type, label, color, transform_fn, options, layer_id, transform, existing_layers)
   )
 
+  mark_auto_color(myIO, length(existing_layers), auto_color)
+}
+
+mark_auto_color <- function(myIO, n_before, auto_color) {
+  layers <- myIO$x$config$layers
+  if (auto_color && length(layers) > n_before) {
+    for (i in seq(n_before + 1L, length(layers))) {
+      if (!is.null(layers[[i]]$color)) layers[[i]]$colorAuto <- TRUE
+    }
+    myIO$x$config$layers <- layers
+  }
   myIO
 }
 

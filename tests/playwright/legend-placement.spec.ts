@@ -63,10 +63,10 @@ test("wide chart: inline legend is the single, interactive legend surface", asyn
   await page.keyboard.press("Escape");
 
   // Toggling a series from the inline legend hides its marks.
-  const barsBefore = await page.locator("rect[class^='tag-bar']").count();
+  const barsBefore = await page.locator("[class^='tag-bar']").count();
   await page.locator(".myIO-inline-legend-item[data-key='beta']").click();
   await expect(page.locator(".myIO-inline-legend-item[data-key='beta']")).toHaveAttribute("aria-checked", "false");
-  const barsAfter = await page.locator("rect[class^='tag-bar']").count();
+  const barsAfter = await page.locator("[class^='tag-bar']").count();
   expect(barsAfter).toBeLessThan(barsBefore);
 });
 
@@ -99,7 +99,7 @@ test("empty layers retain a usable clipping path after data returns", async ({ p
     chart.config.layers = (window as any).__savedLayers;
     chart.renderCurrentLayers();
   });
-  await expect(page.locator("rect[class^='tag-bar']")).toHaveCount(6);
+  await expect(page.locator("[class^='tag-bar']")).toHaveCount(6);
   expect(await page.evaluate(() => {
     return [...document.querySelectorAll("[clip-path]")].every((node) => {
       const id = node.getAttribute("clip-path")?.match(/#([^)]*)/)?.[1];

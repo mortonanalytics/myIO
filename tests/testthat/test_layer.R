@@ -103,6 +103,17 @@ test_that("layers added separately get distinct palette colours in add order", {
   expect_equal(colors, c("#E69F00", "#56B4E9", "#009E73"))
 })
 
+test_that("defaulted colours are marked colorAuto and passed colours are not", {
+  df <- data.frame(x = 1:3, y = c(2, 4, 3), g = c("a", "b", "a"))
+
+  widget <- myIO::myIO() |>
+    myIO::addIoLayer(type = "line", label = "auto", data = df, mapping = list(x_var = "x", y_var = "y")) |>
+    myIO::addIoLayer(type = "line", label = "mine", color = "#123456", data = df, mapping = list(x_var = "x", y_var = "y")) |>
+    myIO::addIoLayer(type = "point", label = "grp", data = df, mapping = list(x_var = "x", y_var = "y", group = "g"))
+  auto <- vapply(widget$x$config$layers, function(layer) isTRUE(layer$colorAuto), logical(1))
+  expect_equal(auto, c(TRUE, FALSE, TRUE, TRUE))
+})
+
 test_that("grouped layers with overlapping group values keep unique labels", {
   df <- datasets::airquality
   df$Month <- as.character(df$Month)

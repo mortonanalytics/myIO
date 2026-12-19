@@ -44,7 +44,7 @@ async function ready(page: Page) {
 
 // Center of the first bar rect, in viewport coordinates, for touchscreen.tap.
 async function firstBarCenter(page: Page) {
-  const box = await page.locator("rect[class^='tag-bar']").first().boundingBox();
+  const box = await page.locator("[class^='tag-bar']").first().boundingBox();
   if (!box) throw new Error("no bar rect found");
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
@@ -67,7 +67,7 @@ for (const v of viewports) {
       // Dispatch a real touchstart only, so we can observe the visible state
       // before touchend schedules the 300ms hide (tap couples both events).
       await page.evaluate(({ x, y }) => {
-        const bar = document.querySelector("rect[class^='tag-bar']") as Element;
+        const bar = document.querySelector("[class^='tag-bar']") as Element;
         const touch = new Touch({ identifier: 1, target: bar, clientX: x, clientY: y });
         bar.dispatchEvent(new TouchEvent("touchstart", {
           bubbles: true, cancelable: true, touches: [touch], changedTouches: [touch], targetTouches: [touch]
@@ -81,7 +81,7 @@ for (const v of viewports) {
 
       // touchend hides it after the 300ms hide timer.
       await page.evaluate(({ x, y }) => {
-        const bar = document.querySelector("rect[class^='tag-bar']") as Element;
+        const bar = document.querySelector("[class^='tag-bar']") as Element;
         const touch = new Touch({ identifier: 1, target: bar, clientX: x, clientY: y });
         bar.dispatchEvent(new TouchEvent("touchend", {
           bubbles: true, cancelable: true, touches: [], changedTouches: [touch], targetTouches: []
