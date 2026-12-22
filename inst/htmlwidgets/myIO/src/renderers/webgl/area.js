@@ -32,7 +32,7 @@ export class WebGLArea {
     this.el.appendChild(canvas);
     this._regl = regl({
       canvas,
-      attributes: { antialias: true, preserveDrawingBuffer: false }
+      attributes: { antialias: true, preserveDrawingBuffer: true }
     });
     this._draw = this._regl({
       vert: `
@@ -71,7 +71,7 @@ export class WebGLArea {
     if (this._destroyed) return;
     await this._ensure();
     if (!points || points.length === 0) {
-      this._regl.clear({ color: [0, 0, 0, 0] });
+      this._regl.clear({ color: [0, 0, 0, 0], depth: 1 });
       return;
     }
     // Emit pairs: (x, y), (x, base), per data point. Two vertices per point,
@@ -91,7 +91,7 @@ export class WebGLArea {
     this._buffer({ data: flat });
     const xDom = this.xScale.domain();
     const yDom = this.yScale.domain();
-    this._regl.clear({ color: [0, 0, 0, 0] });
+    this._regl.clear({ color: [0, 0, 0, 0], depth: 1 });
     this._draw({
       position: this._buffer,
       xDomain: [xDom[0], xDom[1]],
