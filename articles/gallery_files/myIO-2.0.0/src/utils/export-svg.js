@@ -11,6 +11,7 @@ export function getSVGString(svgNode) {
 
   var cssStyleText = getCSSStyles(svgClone);
   appendCSS(cssStyleText, svgClone);
+  embedWebGLOverlays(container, svgClone);
 
   var serializer = new XMLSerializer();
   var svgString = serializer.serializeToString(svgClone);
@@ -95,6 +96,27 @@ export function getSVGString(svgNode) {
     var refNode = element.hasChildNodes() ? element.children[0] : null;
     element.insertBefore(styleElement, refNode);
   }
+}
+
+// The WebGL bridge draws into canvases beside the <svg>. Its overlay is laid out
+// in chart units (the viewBox's), and its renderers map the scale domains onto
+// the whole canvas, so stretching the canvas over the overlay's own rect lines
+// the data up with the axes whatever the page scale or device pixel ratio.
+function embedWebGLOverlays(container, svgClone) {
+  var background = svgClone.querySelector(".myIO-bg");
+  var refNode = background ? background.nextSibling : svgClone.firstChild;
+
+  container.querySelectorAll(":scope > .myIO-webgl-overlay canvas").forEach(function(canvas) {
+    var rect = canvas.closest(".myIO-webgl-overlay").style;
+    var image = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    image.setAttribute("x", parseFloat(rect.left));
+    image.setAttribute("y", parseFloat(rect.top));
+    image.setAttribute("width", parseFloat(rect.width));
+    image.setAttribute("height", parseFloat(rect.height));
+    image.setAttribute("preserveAspectRatio", "none");
+    image.setAttribute("href", canvas.toDataURL("image/png"));
+    svgClone.insertBefore(image, refNode);
+  });
 }
 
 export function svgString2Image(svgString, width, height, format, callback) {

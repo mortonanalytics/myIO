@@ -32,7 +32,7 @@ export class WebGLLine {
     this.el.appendChild(canvas);
     this._regl = regl({
       canvas,
-      attributes: { antialias: true, preserveDrawingBuffer: false }
+      attributes: { antialias: true, preserveDrawingBuffer: true }
     });
     this._drawLine = this._regl({
       vert: `
@@ -74,7 +74,7 @@ export class WebGLLine {
     if (this._destroyed) return;
     await this._ensure();
     if (!points || points.length === 0) {
-      this._regl.clear({ color: [0, 0, 0, 0] });
+      this._regl.clear({ color: [0, 0, 0, 0], depth: 1 });
       this._vertexCount = 0;
       return;
     }
@@ -87,7 +87,7 @@ export class WebGLLine {
     this._vertexCount = points.length;
     const xDom = this.xScale.domain();
     const yDom = this.yScale.domain();
-    this._regl.clear({ color: [0, 0, 0, 0] });
+    this._regl.clear({ color: [0, 0, 0, 0], depth: 1 });
     this._drawLine({
       position: this._buffer,
       xDomain: [xDom[0], xDom[1]],
