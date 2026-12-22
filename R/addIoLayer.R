@@ -96,7 +96,9 @@ addIoLayer <- function(myIO,
     color <- if (type %in% c("donut", "treemap", "sankey", "waffle", "funnel", "radar", "parallel")) {
       OKABE_ITO_PALETTE
     } else {
-      OKABE_ITO_PALETTE[[1]]
+      # Each separately added layer takes the next palette colour, so layers
+      # are distinct and adding one never recolours those before it.
+      OKABE_ITO_PALETTE[[(length(existing_layers) %% length(OKABE_ITO_PALETTE)) + 1]]
     }
   }
 

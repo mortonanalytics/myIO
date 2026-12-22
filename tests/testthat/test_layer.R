@@ -88,6 +88,21 @@ test_that("grouped layers use the default Okabe-Ito palette", {
   expect_equal(colors[[2]], "#56B4E9")
 })
 
+test_that("layers added separately get distinct palette colours in add order", {
+  df <- data.frame(x = 1:3, y = c(2, 4, 3), z = c(1, 3, 5))
+
+  widget <- myIO::myIO() |>
+    myIO::addIoLayer(type = "line", label = "a", data = df, mapping = list(x_var = "x", y_var = "y")) |>
+    myIO::addIoLayer(type = "line", label = "b", data = df, mapping = list(x_var = "x", y_var = "z"))
+  colors <- vapply(widget$x$config$layers, function(layer) layer$color, character(1))
+  expect_equal(colors, c("#E69F00", "#56B4E9"))
+
+  # Adding a third layer leaves the first two as they were.
+  widget <- myIO::addIoLayer(widget, type = "point", label = "c", data = df, mapping = list(x_var = "x", y_var = "y"))
+  colors <- vapply(widget$x$config$layers, function(layer) layer$color, character(1))
+  expect_equal(colors, c("#E69F00", "#56B4E9", "#009E73"))
+})
+
 test_that("grouped layers with overlapping group values keep unique labels", {
   df <- datasets::airquality
   df$Month <- as.character(df$Month)

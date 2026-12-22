@@ -1,4 +1,4 @@
-import { FAB_BAND_BOTTOM, getChartHeight } from "./scaffold.js";
+import { FAB_BAND_BOTTOM, TITLE_TWO_LINE_BOTTOM, getChartHeight } from "./scaffold.js";
 import { measureLabelWidth, textWidth } from "../utils/text-metrics.js";
 
 // A -90deg rotated <text> grows from its anchor toward SMALLER x by roughly the
@@ -15,6 +15,27 @@ var Y_TICK_LABEL_GUTTER = 6.25;
 // the right of the SVG edge; keep a visible gap between that and the labels.
 var Y_TITLE_DESCENT = 3;
 var Y_TITLE_CLEARANCE = 4;
+
+// Category tick labels. d3.axisBottom draws them X_TICK_OFFSET below the axis
+// line. A label set wider than its band rotates by X_TICK_ANGLE, anchored at its
+// end so it runs down and left from its tick. Rotated labels may take at most
+// X_TICK_MAX_SHARE of the chart height; longer ones are trimmed with an ellipsis.
+var X_TICK_OFFSET = 9;
+var X_TICK_ANGLE = 45;
+var X_TICK_ROTATED_NUDGE = 4;
+var X_TICK_LINE = 16;
+var X_TICK_BAND_PAD = 6;
+var X_TICK_MAX_SHARE = 0.35;
+// A level 13px label occupies 9px offset + one 16px line.
+var X_TICK_LEVEL_EXTENT = X_TICK_OFFSET + X_TICK_LINE;
+// What sits under the tick labels in the bottom margin: the x-axis title's band
+// (baseline margin.bottom - 16, ~13px tall) or, without a title, the inline
+// legend's first row (baseline 8px above the SVG bottom); a second legend row
+// adds X_LEGEND_ROW.
+var X_TITLE_BAND = 33;
+var X_LEGEND_BAND = 25;
+var X_BARE_BAND = 4;
+var X_LEGEND_ROW = 16;
 
 export function syncAxes(chart, state, options) {
   if (!state.axesChart) {
@@ -59,18 +80,35 @@ export function renderAxes(chart, options) {
 
   if (chart.options.suppressAxis && chart.options.suppressAxis.xAxis === true) {
     xAxis.selectAll("*").remove();
+    chart.runtime = chart.runtime || {};
+    chart.runtime.xTickLayout = { extent: 0, overhang: 0 };
   } else {
     switch (chart.options.categoricalScale.xAxis) {
     case true:
-      xAxisSelection
+      var tickLayout = categoricalTickLayout(chart);
+      var categoricalLabels = xAxisSelection
         .attr("transform", "translate(0," + (chartHeight - (m.top + m.bottom)) + ")")
-        .call(d3.axisBottom(chart.xScale))
-        .selectAll("text")
-        .attr("dx", "-.25em")
-        .attr("text-anchor", chart.width < 550 ? "end" : "center")
-        .attr("transform", chart.width < 550 ? "rotate(-65)" : "rotate(-0)");
+        .call(d3.axisBottom(chart.xScale).tickFormat(tickLayout.format))
+        .selectAll("text");
+      if (tickLayout.rotate) {
+        categoricalLabels
+          .attr("x", -X_TICK_ROTATED_NUDGE)
+          .attr("y", 0)
+          .attr("dx", null)
+          .attr("dy", ".35em")
+          .attr("text-anchor", "end")
+          .attr("transform", "translate(0," + X_TICK_OFFSET + ") rotate(-" + X_TICK_ANGLE + ")");
+      } else {
+        categoricalLabels
+          .attr("x", 0)
+          .attr("dx", null)
+          .attr("text-anchor", "middle")
+          .attr("transform", null);
+      }
       break;
     case false:
+      chart.runtime = chart.runtime || {};
+      chart.runtime.xTickLayout = { extent: X_TICK_LEVEL_EXTENT, overhang: 0 };
       var xAxisGenerator = d3.axisBottom(chart.xScale)
         .tickSize(-(chartHeight - (m.top + m.bottom)));
       var xTickLabels = normalizeTickLabels(chart.options.xTickLabels);
@@ -222,9 +260,13 @@ export function fitLeftMargin(chart, state) {
   var titleBand = chart.options.yAxisLabel
     ? Y_AXIS_TITLE_INSET + Y_TITLE_DESCENT + Y_TITLE_CLEARANCE
     : Y_TITLE_CLEARANCE;
+  // Rotated category labels run left from their tick; the first must not run
+  // past the SVG's left edge.
+  var overhang = chart.runtime.xTickLayout ? chart.runtime.xTickLayout.overhang : 0;
   var target = Math.max(
     chart.runtime.baseMarginLeft,
-    Math.ceil(widest + Y_TICK_LABEL_GUTTER + titleBand)
+    Math.ceil(widest + Y_TICK_LABEL_GUTTER + titleBand),
+    Math.ceil(overhang)
   );
   if (target === chart.config.layout.margin.left) {
     return false;
@@ -240,7 +282,7 @@ export function fitLeftMargin(chart, state) {
 // the user has called setMargin(), and the target is absolute rather than
 // grow-only so widening the container puts the margin back.
 export function fitTopMargin(chart, state) {
-  if (!state || !state.axesChart || !chart.plot || chart.config.sparkline) {
+  if (!state || !chart.plot || chart.config.sparkline) {
     return false;
   }
   if (chart.config.layout.marginSet) {
@@ -253,11 +295,96 @@ export function fitTopMargin(chart, state) {
   // tiers, so the band is reserved on both. Leaving the wide tier unreserved
   // left whichever mark happened to land in the corner sitting under the
   // button, which is a data-dependent defect rather than a layout choice.
-  var target = Math.max(chart.runtime.baseMarginTop, FAB_BAND_BOTTOM);
+  var target = state.axesChart
+    ? Math.max(chart.runtime.baseMarginTop, FAB_BAND_BOTTOM)
+    : chart.runtime.baseMarginTop;
+  // A title wrapped onto a second line (scaffold.js fitTitleText) needs room
+  // above the plot on every chart type that is laid out from margin.top.
+  if (chart.runtime.titleLines > 1) {
+    target = Math.max(target, TITLE_TWO_LINE_BOTTOM);
+  }
   if (target === chart.config.layout.margin.top) {
     return false;
   }
   chart.config.layout.margin.top = target;
+  return true;
+}
+
+// Measures the category labels against their band and decides: level when the
+// widest fits, otherwise rotated, and trimmed when rotation alone would take more
+// than X_TICK_MAX_SHARE of the chart height. Stashes the vertical extent and the
+// first label's overhang past the plot's left edge for the margin fits.
+function categoricalTickLayout(chart) {
+  var domain = typeof chart.xScale.domain === "function" ? chart.xScale.domain() : [];
+  var labels = domain.map(function(value) { return String(value); });
+  var plotWidth = chart.width - (chart.margin.left + chart.margin.right);
+  var band = labels.length > 0 ? plotWidth / labels.length : plotWidth;
+  var widest = labels.length > 0 ? measureLabelWidth(chart.plot, labels, "13px", "x-label") : 0;
+  var layout = { rotate: false, format: null, extent: X_TICK_LEVEL_EXTENT, overhang: 0 };
+
+  if (widest > band - X_TICK_BAND_PAD) {
+    var sin = Math.sin(X_TICK_ANGLE * Math.PI / 180);
+    var cos = Math.cos(X_TICK_ANGLE * Math.PI / 180);
+    var budget = Math.max(X_TICK_LEVEL_EXTENT, X_TICK_MAX_SHARE * getChartHeight(chart));
+    var maxWidth = Math.max(0, (budget - X_TICK_OFFSET - X_TICK_LINE * cos) / sin - X_TICK_ROTATED_NUDGE);
+    var shown = {};
+    labels.forEach(function(label) {
+      shown[label] = trimToWidth(chart.plot, label, maxWidth);
+    });
+    var shownWidest = measureLabelWidth(chart.plot, labels.map(function(label) { return shown[label]; }), "13px", "x-label");
+    var firstWidth = labels.length > 0 ? measureLabelWidth(chart.plot, [shown[labels[0]]], "13px", "x-label") : 0;
+    layout.rotate = true;
+    layout.format = function(value) { var key = String(value); return key in shown ? shown[key] : key; };
+    layout.extent = Math.ceil(X_TICK_OFFSET + (shownWidest + X_TICK_ROTATED_NUDGE) * sin + X_TICK_LINE * cos);
+    layout.overhang = Math.ceil((firstWidth + X_TICK_ROTATED_NUDGE) * cos - band / 2);
+  }
+
+  chart.runtime = chart.runtime || {};
+  chart.runtime.xTickLayout = { extent: layout.extent, overhang: layout.overhang };
+  return layout;
+}
+
+function trimToWidth(parent, label, maxWidth) {
+  if (measureLabelWidth(parent, [label], "13px", "x-label") <= maxWidth) {
+    return label;
+  }
+  var trimmed = label;
+  while (trimmed.length > 1 && measureLabelWidth(parent, [trimmed + "…"], "13px", "x-label") > maxWidth) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return trimmed + "…";
+}
+
+// The bottom margin holds the x tick labels and, below them, the x-axis title or
+// the inline legend. Size it from the measured tick extent (categoricalTickLayout)
+// plus what sits under the labels. Same rules as fitLeftMargin: never below the
+// configured value, never once setMargin() was called, measured against a stashed
+// baseline so repeated renders converge.
+export function fitBottomMargin(chart, state) {
+  if (!state || !state.axesChart || !chart.plot || chart.config.sparkline) {
+    return false;
+  }
+  if (chart.config.layout.marginSet) {
+    return false;
+  }
+  if (chart.runtime.baseMarginBottom == null) {
+    chart.runtime.baseMarginBottom = chart.config.layout.margin.bottom;
+  }
+  var tick = chart.runtime.xTickLayout;
+  var extent = tick ? tick.extent : X_TICK_LEVEL_EXTENT;
+  var suppressX = chart.options.suppressAxis && chart.options.suppressAxis.xAxis === true;
+  var hasTitle = !!chart.options.xAxisLabel && !suppressX;
+  // Before the legend has rendered once, assume a one-row inline legend.
+  var legendRows = chart.runtime._inlineLegendRows == null ? 1 : chart.runtime._inlineLegendRows;
+  var below = hasTitle ? X_TITLE_BAND : (legendRows > 0 ? X_LEGEND_BAND : X_BARE_BAND);
+  if (legendRows > 1) {
+    below += X_LEGEND_ROW;
+  }
+  var target = Math.max(chart.runtime.baseMarginBottom, Math.ceil(extent + below));
+  if (target === chart.config.layout.margin.bottom) {
+    return false;
+  }
+  chart.config.layout.margin.bottom = target;
   return true;
 }
 

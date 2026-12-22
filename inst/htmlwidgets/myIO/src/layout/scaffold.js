@@ -93,6 +93,9 @@ export function renderChartTitle(chart) {
 
   var title = chart.config && chart.config.title;
   var titleData = title ? [title] : [];
+  if (!title) {
+    setTitleLines(chart, 0);
+  }
   var selection = chart.svg.selectAll(".myIO-chart-title")
     .data(titleData)
     .join(
@@ -117,27 +120,82 @@ export function renderChartTitle(chart) {
 
 // The title's baseline sits inside the floating action button's band, and the
 // button owns the container's top-right corner, so a title long enough to reach
-// it would be drawn underneath. Trim to the room actually available and carry
-// the full string on aria-label. A nested <title> would read better on hover but
-// would also land inside the element's textContent, which export and test code
-// reads to recover the rendered string.
+// it would be drawn underneath. A title wider than the room available wraps onto
+// a second line (both lines sit inside the button's band, so both stop short of
+// it); only a title that still does not fit is trimmed, with the full string on
+// aria-label. Lines are <tspan>s whose text, joined, is the title itself, so the
+// element's textContent stays the rendered string that export and test code read.
+export var TITLE_LINE_HEIGHT = 20;
+// Second-line baseline (19 + 20) plus descent and a gap before the plot.
+export var TITLE_TWO_LINE_BOTTOM = 19 + TITLE_LINE_HEIGHT + 14;
 function fitTitleText(chart, node, text) {
   var available = chart.width - chart.margin.left - FAB_GUTTER;
   var element = node.node();
+  var x = node.attr("x");
 
+  node.selectAll("tspan").remove();
   node.text(text);
+  setTitleLines(chart, 1);
   if (available <= 0 || textWidth(element, text) <= available) {
     node.attr("aria-label", null);
     return;
   }
 
-  var trimmed = text;
-  while (trimmed.length > 1 && textWidth(element, trimmed + "…") > available) {
-    trimmed = trimmed.slice(0, -1);
-    node.text(trimmed + "…");
+  var lines = wrapTitle(element, text, available);
+  node.text(null);
+  lines.forEach(function(line, i) {
+    node.append("tspan")
+      .attr("x", x)
+      .attr("dy", i === 0 ? 0 : TITLE_LINE_HEIGHT)
+      .text(line.text);
+  });
+  setTitleLines(chart, lines.length);
+  var trimmed = lines.some(function(line) { return line.trimmed; });
+  node.attr("aria-label", trimmed ? text : null);
+}
+
+function setTitleLines(chart, count) {
+  if (chart.runtime) {
+    chart.runtime.titleLines = count;
   }
-  node.text(trimmed + "…");
-  node.attr("aria-label", text);
+}
+
+// Greedy word wrap onto two lines of `available` width. The first line keeps its
+// trailing space so the joined lines equal `text`; the second line, or a single
+// word wider than a line, is trimmed with an ellipsis.
+function wrapTitle(element, text, available) {
+  var tokens = text.split(/(\s+)/);
+  var first = "";
+  var i = 0;
+  for (; i < tokens.length; i++) {
+    var candidate = first + tokens[i];
+    if (first.trim() !== "" && measure(element, candidate.trimEnd()) > available) {
+      break;
+    }
+    first = candidate;
+  }
+  var rest = tokens.slice(i).join("");
+  var lines = [trimLine(element, first, available)];
+  if (rest.trim() !== "") {
+    lines.push(trimLine(element, rest.trimStart(), available));
+  }
+  return lines;
+}
+
+function trimLine(element, line, available) {
+  if (measure(element, line.trimEnd()) <= available) {
+    return { text: line, trimmed: false };
+  }
+  var trimmed = line.trimEnd();
+  while (trimmed.length > 1 && measure(element, trimmed + "…") > available) {
+    trimmed = trimmed.slice(0, -1);
+  }
+  return { text: trimmed + "…", trimmed: true };
+}
+
+function measure(element, value) {
+  element.textContent = value;
+  return textWidth(element, value);
 }
 
 function applyPlotTransform(chart) {

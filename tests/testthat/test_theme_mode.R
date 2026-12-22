@@ -81,6 +81,17 @@ test_that("setTheme overrides list works", {
   expect_equal(w$x$config$theme$values[["--chart-tooltip-bg"]], "#222")
 })
 
+test_that("an override of a named argument replaces it and serializes once", {
+  w <- setTheme(myIO(), textColor = "#111111",
+                overrides = list("--chart-text-color" = "#222222"))
+  values <- w$x$config$theme$values
+  expect_equal(sum(names(values) == "--chart-text-color"), 1L)
+  expect_equal(values[["--chart-text-color"]], "#222222")
+  json <- as.character(htmlwidgets:::toJSON(w$x$config$theme))
+  expect_false(grepl("--chart-text-color.1", json, fixed = TRUE))
+  expect_true(grepl('"--chart-text-color":"#222222"', json, fixed = TRUE))
+})
+
 test_that("mode + named args combine", {
   w <- setTheme(myIO(), mode = "dark", bg = "#000")
   expect_equal(w$x$config$theme$mode, "dark")
