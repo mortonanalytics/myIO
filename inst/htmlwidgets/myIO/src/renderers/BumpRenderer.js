@@ -1,5 +1,5 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
-import { resolveColor } from "../utils/responsive.js";
+import { namedCurve, resolveColor } from "../utils/responsive.js";
 
 export class BumpRenderer {
   static type = "bump";
@@ -44,7 +44,7 @@ export class BumpRenderer {
     var line = d3.line()
       .x(function(d) { return xScale(d[xVar]) + bandOffset; })
       .y(function(d) { return yScale(d[yVar]); })
-      .curve(d3.curveBumpX);
+      .curve(namedCurve(layer.options && layer.options.curveType, d3.curveBumpX));
 
     var transitionSpeed = (chart.options && chart.options.transition && typeof chart.options.transition.speed === "number")
       ? chart.options.transition.speed
