@@ -17,7 +17,7 @@ const RENDERERS = {
 
 /**
  * @param {{kind:string, el:HTMLElement, width:number, height:number,
- *          xScale:any, yScale:any, palette?:string[], color?:number[]}} opts
+ *          xScale:any, yScale:any, palette?:string[], color?:string|number[]}} opts
  * @returns renderer instance exposing update() / resize() / destroy(), or null
  *   if kind is not WebGL-eligible.
  */

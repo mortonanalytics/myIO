@@ -4,17 +4,19 @@
 </head><body><div id="chart" style="width:600px;transform:scale(0.7);transform-origin:20px 10px"></div>
 <script>
 // ?kind=scatter|line|area. The SVG layer holds one row; the rest comes through
-// the WebGL bridge. Both axes run from -1 to 1, with reference lines at x 0.5, y -0.5.
-var kind = new URLSearchParams(location.search).get('kind');
-var layer = { id: 'd', type: 'point', label: 'd', data: [{ x: -1, y: -1 }], color: '#E69F00',
+// the WebGL bridge. Both axes run from -1 to 1, with reference lines at x 0.5, y -0.5;
+// ?domain=lo,hi sets another range and drops the reference lines.
+var params = new URLSearchParams(location.search), kind = params.get('kind');
+var domain = (params.get('domain') || '-1,1').split(',').map(Number), custom = params.has('domain');
+var layer = { id: 'd', type: 'point', label: 'd', data: [{ x: domain[0], y: domain[0] }], color: '#E69F00',
   mapping: { x_var: 'x', y_var: 'y' }, options: {}, transform: 'identity', transformMeta: {}, encoding: {},
   sourceKey: '_source_key', derivedFrom: null, order: 1, visibility: true };
 window.chart = new myIOchart({ element: document.getElementById('chart'), width: 600, height: 400, config: { specVersion: 2, layers: [layer],
   layout: { margin: { top: 60, bottom: 40, left: 50, right: 20 } },
-  scales: { xlim: { min: -1, max: 1 }, ylim: { min: -1, max: 1 }, categoricalScale: { xAxis: false, yAxis: false }, flipAxis: false, colorScheme: { enabled: false, colors: [], domain: [] } },
+  scales: { xlim: { min: domain[0], max: domain[1] }, ylim: { min: domain[0], max: domain[1] }, categoricalScale: { xAxis: false, yAxis: false }, flipAxis: false, colorScheme: { enabled: false, colors: [], domain: [] } },
   axes: { xAxisFormat: '.1f', yAxisFormat: '.1f', toolTipFormat: 's' },
   interactions: { dragPoints: false, toggleY: { variable: null, format: null }, toolTipOptions: { suppressY: false } },
-  theme: {}, transitions: { speed: 0 }, referenceLines: { x: 0.5, y: -0.5 } } });
+  theme: {}, transitions: { speed: 0 }, referenceLines: { x: custom ? null : 0.5, y: custom ? null : -0.5 } } });
 var bridge = myIO.createCoordinatorResultHandler({ chart: chart, chartId: 'c', markSpec: { kind: kind },
   rowCount: 100000, threshold: 50000, createRenderer: myIO.webglRenderers.createWebGLRenderer });
 window.deliver = function(rows) { bridge.onResult({ batches: [{ rows: rows }] }); };

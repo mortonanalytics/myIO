@@ -271,3 +271,86 @@ test("slider = false hides the slider along the walk", async ({ page }) => {
   await page.waitForFunction(() => +(document.querySelector("canvas.myIO-pointcloud-canvas") as HTMLCanvasElement).dataset.frames! >= 1);
   await expect(page.getByRole("slider", { name: "Position along the walk" })).toBeHidden();
 });
+
+// Issue #281. Each export is caught as the image it writes: the clipboard and
+// jsPDF are stand-ins that keep what they are given.
+test("every export holds the current 3D or 2D view", async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as any;
+    Object.defineProperty(navigator, "clipboard", { value: { write: async (items: any[]) => {
+      const type = items[0].types.find((t: string) => t.startsWith("image/"));
+      w.exported = await items[0].getType(type);
+    } } });
+    w.ClipboardItem = class {
+      constructor(public data: Record<string, Blob>) {}
+      get types() { return Object.keys(this.data); }
+      async getType(type: string) { return this.data[type]; }
+    };
+    w.jspdf = { jsPDF: class {
+      setProperties() {}
+      addImage(url: string) { fetch(url).then((r) => r.blob()).then((b) => { w.exported = b; }); }
+      save() {}
+    } };
+  });
+  await page.goto(baseUrl + "/tests/playwright/fixtures/pointcloud.html");
+  await page.waitForFunction(() => (document.querySelector("canvas.myIO-pointcloud-canvas") as HTMLCanvasElement)?.dataset.drape === "ready");
+
+  // Mean difference per channel between the export and the live canvas, across
+  // the middle of the view, clear of the controls.
+  const difference = () => page.evaluate(async () => {
+    // The canvas as the page shows it, over its own background.
+    const gl = document.querySelector("canvas.myIO-pointcloud-canvas") as HTMLCanvasElement;
+    const live = document.createElement("canvas");
+    live.width = gl.width; live.height = gl.height;
+    const page2d = live.getContext("2d")!;
+    page2d.fillStyle = getComputedStyle(gl.parentElement!).backgroundColor;
+    page2d.fillRect(0, 0, live.width, live.height);
+    page2d.drawImage(gl, 0, 0);
+    const image = new Image();
+    // A data URL: a canvas cannot be read back after drawing an SVG blob URL
+    // that holds a foreignObject.
+    image.src = await new Promise<string>((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.readAsDataURL((window as any).exported);
+    });
+    await image.decode();
+    const chart = (window as any).chart;
+    const sample = (source: CanvasImageSource, w: number, h: number) => {
+      const copy = document.createElement("canvas");
+      copy.width = 30; copy.height = 20;
+      const ctx = copy.getContext("2d")!;
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(source, 0, 0, w, h, 0, 0, 30, 20);
+      return ctx.getImageData(0, 4, 30, 7).data;
+    };
+    // An export may be taller than the chart, with a legend underneath.
+    const a = sample(live, live.width, live.height);
+    const b = sample(image, image.width, image.width * chart.height / chart.width);
+    let sum = 0;
+    for (let i = 0; i < a.length; i++) sum += Math.abs(a[i] - b[i]);
+    return sum / a.length;
+  });
+
+  for (const mode of ["3D", "2D"]) {
+    if (mode === "2D") {
+      await page.keyboard.press("Escape"); // the panel covers the viewer's buttons
+      await press(page, "2D");
+    }
+    expect((await picture(page)).painted).toBeGreaterThan(0.05);
+    for (const label of ["Save image", "Save as SVG", "Export as PDF", "Copy as PNG", "Copy as SVG"]) {
+      await page.evaluate(() => { (window as any).exported = null; });
+      const download = label.startsWith("Save") ? page.waitForEvent("download") : null;
+      if (!(await page.getByText(label, { exact: true }).isVisible())) await page.locator(".myIO-fab").click();
+      await page.getByText(label, { exact: true }).click();
+      if (download) {
+        const bytes = (await readFile(await (await download).path())).toString("base64");
+        await page.evaluate(async ([data, type]) => {
+          (window as any).exported = await (await fetch(`data:${type};base64,${data}`)).blob();
+        }, [bytes, label === "Save image" ? "image/png" : "image/svg+xml"]);
+      }
+      await page.waitForFunction(() => (window as any).exported);
+      expect(await difference(), `${mode} ${label}`).toBeLessThan(5);
+    }
+  }
+});
