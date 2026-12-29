@@ -176,7 +176,7 @@ function makeNearestIndex(chart, rows) {
 
 function findNearest(index, x, y) {
   if (!index) return null;
-  if (typeof index.find === "function") return index.find(x, y, 16)?.row || null;
+  if (!Array.isArray(index)) return index.find(x, y, 16)?.row || null;
   let best = null;
   let bestDist = Infinity;
   index.forEach((entry) => {
@@ -212,8 +212,13 @@ function installHoverBridge(chart, getRows) {
     requestAnimationFrame(() => {
       scheduled = false;
       if (!index) rebuild();
+      // The index is in plot units: undo any CSS scaling, then the margins.
       const rect = svg.getBoundingClientRect();
-      const nearest = findNearest(index, lastEvent.clientX - rect.left, lastEvent.clientY - rect.top);
+      const plot = plotRect(chart);
+      const scale = rect.width > 0 ? (chart.width || chart.runtime?.width) / rect.width : 1;
+      const nearest = findNearest(index,
+        (lastEvent.clientX - rect.left) * scale - plot.left,
+        (lastEvent.clientY - rect.top) * scale - plot.top);
       if (nearest) emitChartEvent(chart, "rollover", { data: nearest, source: "webgl-bridge" });
     });
   }
@@ -268,6 +273,7 @@ export function installWebGLBridge({
       return null;
     }
     const rect = syncOverlayGeometry(chart, overlay);
+    const color = chart.config?.layers?.[layerIndex]?.color;
     try {
       renderer = rendererFactory({
         kind: markSpec.kind,
@@ -275,7 +281,8 @@ export function installWebGLBridge({
         width: rect.width,
         height: rect.height,
         xScale: chart.xScale,
-        yScale: chart.yScale
+        yScale: chart.yScale,
+        color: Array.isArray(color) ? color[0] : color // as the legend swatch
       });
     } catch (err) {
       activateFallback("renderer creation failed", err);
@@ -320,6 +327,15 @@ export function installWebGLBridge({
     return true;
   }
 
+  function drawRows(failure) {
+    // The chart builds new scales on every render.
+    renderer.xScale = chart.xScale;
+    renderer.yScale = chart.yScale;
+    Promise.resolve(renderer.update(lastRows)).catch((err) => {
+      activateFallback(failure, err);
+    });
+  }
+
   function onResult(payload) {
     if (destroyed) return;
     lastPayload = payload;
@@ -337,21 +353,18 @@ export function installWebGLBridge({
     if (!active || typeof active.update !== "function") return;
     setMessage(overlay, lastRows.length ? null : "myIO-webgl-empty", lastRows.length ? "" : "No data in selection");
     if (!lastRows.length) emitChartEvent(chart, "emptySelection", { chartId });
-    Promise.resolve(active.update(lastRows)).catch((err) => {
-      activateFallback("render failed", err);
-    });
+    drawRows("render failed");
   }
 
   function applyResize() {
     if (destroyed || fallbackActive) return;
     const rect = syncOverlayGeometry(chart, overlay);
+    hover.rebuild();
     if (renderer && typeof renderer.resize === "function") {
       renderer.resize(rect.width, rect.height);
     }
     if (renderer && typeof renderer.update === "function") {
-      Promise.resolve(renderer.update(lastRows)).catch((err) => {
-        activateFallback("resize render failed", err);
-      });
+      drawRows("resize render failed");
     }
   }
 

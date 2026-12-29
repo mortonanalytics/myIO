@@ -2,11 +2,13 @@
 //
 // Exposes the interface the coordinator + chart-type glue need: an init
 // with container + scales, an update(arrowBatches) to render new data,
-// and a destroy() for cleanup. D3 scales drive the domain; color/opacity
-// channels map to regl-scatterplot's attribute buffers.
+// and a destroy() for cleanup. Points go to regl-scatterplot in clip space,
+// placed by the D3 scales; color/opacity channels map to its attribute buffers.
 //
 // Contract: md/design/large-dataset-virtualization-contract.md
 //   §Mark-spec enum (scatter).
+
+import { clipScale } from "./plot-space.js";
 
 export class WebGLScatter {
   /**
@@ -17,8 +19,9 @@ export class WebGLScatter {
    * @param {{ domain:()=>[number,number], range:()=>[number,number] }} opts.xScale  d3 scale
    * @param {{ domain:()=>[number,number], range:()=>[number,number] }} opts.yScale  d3 scale
    * @param {Array<string>=} opts.palette  color palette (hex strings), default viridis-like
+   * @param {string=} opts.color  the layer's color, for rows without a category
    */
-  constructor({ el, width, height, xScale, yScale, palette, captureHoverEvents = false }) {
+  constructor({ el, width, height, xScale, yScale, palette, color, captureHoverEvents = false }) {
     this.el = el;
     this.width = width;
     this.height = height;
@@ -26,18 +29,29 @@ export class WebGLScatter {
     this.yScale = yScale;
     this.captureHoverEvents = captureHoverEvents !== false;
     this.palette = palette || ["#440154", "#414487", "#2a788e", "#22a884", "#7ad151", "#fde725"];
+    this.color = color || null;
+    this._ready = null;
+    this._pending = null;
+    this._drawing = null;
     this._scatterplot = null;
     this._destroyed = false;
   }
 
-  _scaleCopy(scale) {
-    return scale && typeof scale.copy === "function" ? scale.copy() : scale;
+  // regl-scatterplot keeps a square data space unless told the plot's shape.
+  _aspectRatio() {
+    return this.width / this.height || 1;
   }
 
-  async _ensure() {
-    if (this._scatterplot) return this._scatterplot;
+  // One canvas, however many updates arrive while regl-scatterplot is loading.
+  _ensure() {
+    if (!this._ready) this._ready = this._setup();
+    return this._ready;
+  }
+
+  async _setup() {
     // Lazy import so the main bundle can tree-shake if scatter is never used.
     const mod = await import("regl-scatterplot");
+    if (this._destroyed) return null;
     const createScatterplot = mod.default || mod.createScatterplot;
     const canvas = document.createElement("canvas");
     canvas.width = this.width;
@@ -55,39 +69,36 @@ export class WebGLScatter {
       backgroundColor: [1, 1, 1, 0],
       colorBy: "category",
       pointColor: this.palette,
-      xScale: this._scaleCopy(this.xScale),
-      yScale: this._scaleCopy(this.yScale)
+      aspectRatio: this._aspectRatio()
     });
-    this._applyScales();
     return this._scatterplot;
-  }
-
-  _applyScales() {
-    if (!this._scatterplot || !this.xScale || !this.yScale) return;
-    // Pass scale copies because regl-scatterplot mutates ranges to canvas space.
-    if (typeof this._scatterplot.setXScale === "function") {
-      this._scatterplot.setXScale(this._scaleCopy(this.xScale));
-    }
-    if (typeof this._scatterplot.setYScale === "function") {
-      this._scatterplot.setYScale(this._scaleCopy(this.yScale));
-    }
-    if (typeof this._scatterplot.set === "function" &&
-        (typeof this._scatterplot.setXScale !== "function" ||
-          typeof this._scatterplot.setYScale !== "function")) {
-      this._scatterplot.set({
-        xScale: this._scaleCopy(this.xScale),
-        yScale: this._scaleCopy(this.yScale)
-      });
-    }
   }
 
   /**
    * Accept aggregated rows (from coordinator) and render them.
    * @param {Array<{x:number,y:number,category?:number}>} rows
    */
-  async update(rows) {
-    if (this._destroyed) return;
+  update(rows) {
+    // regl-scatterplot rejects a draw that starts before the last one ends, so
+    // updates take turns; only the newest waiting rows are drawn.
+    this._pending = { rows };
+    if (!this._drawing) {
+      this._drawing = this._drain().finally(() => { this._drawing = null; });
+    }
+    return this._drawing;
+  }
+
+  async _drain() {
+    while (this._pending && !this._destroyed) {
+      const { rows } = this._pending;
+      this._pending = null;
+      await this._render(rows);
+    }
+  }
+
+  async _render(rows) {
     const sp = await this._ensure();
+    if (this._destroyed) return;
     if (!rows || rows.length === 0) {
       sp.clear();
       return;
@@ -99,12 +110,22 @@ export class WebGLScatter {
       category: new Float32Array(rows.length),
       value: new Float32Array(rows.length)
     };
+    const toX = clipScale(this.xScale, false);
+    const toY = clipScale(this.yScale, true);
+    let categorized = false;
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i];
-      pts.x[i] = r.x;
-      pts.y[i] = r.y;
+      pts.x[i] = toX(r.x);
+      pts.y[i] = toY(r.y);
+      if (r.category != null) categorized = true;
       pts.category[i] = r.category == null ? 0 : r.category;
       pts.value[i] = r.value == null ? 1 : r.value;
+    }
+    if (this.color) {
+      await sp.set(categorized
+        ? { colorBy: "category", pointColor: this.palette }
+        : { colorBy: null, pointColor: [this.color] });
+      if (this._destroyed) return;
     }
     await sp.draw(pts);
   }
@@ -150,7 +171,7 @@ export class WebGLScatter {
     this.width = width;
     this.height = height;
     if (this._scatterplot) {
-      this._scatterplot.set({ width, height });
+      this._scatterplot.set({ width, height, aspectRatio: this._aspectRatio() });
     }
   }
 

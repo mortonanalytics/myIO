@@ -12,6 +12,7 @@ export function getSVGString(svgNode) {
   var cssStyleText = getCSSStyles(svgClone);
   appendCSS(cssStyleText, svgClone);
   embedWebGLOverlays(container, svgClone);
+  embedInlineCanvases(svgNode, svgClone);
 
   var serializer = new XMLSerializer();
   var svgString = serializer.serializeToString(svgClone);
@@ -108,15 +109,40 @@ function embedWebGLOverlays(container, svgClone) {
 
   container.querySelectorAll(":scope > .myIO-webgl-overlay canvas").forEach(function(canvas) {
     var rect = canvas.closest(".myIO-webgl-overlay").style;
-    var image = document.createElementNS("http://www.w3.org/2000/svg", "image");
-    image.setAttribute("x", parseFloat(rect.left));
-    image.setAttribute("y", parseFloat(rect.top));
-    image.setAttribute("width", parseFloat(rect.width));
-    image.setAttribute("height", parseFloat(rect.height));
-    image.setAttribute("preserveAspectRatio", "none");
-    image.setAttribute("href", canvas.toDataURL("image/png"));
-    svgClone.insertBefore(image, refNode);
+    svgClone.insertBefore(canvasImage(canvas, rect.left, rect.top, rect.width, rect.height), refNode);
   });
+}
+
+// Cloning a canvas leaves its pixels behind. A chart that draws in a canvas
+// filling a <foreignObject> (the point cloud) gets an <image> of the drawing
+// under that foreignObject, where viewers without HTML support show it too.
+function embedInlineCanvases(svgNode, svgClone) {
+  var clones = svgClone.querySelectorAll("foreignObject canvas");
+  svgNode.querySelectorAll("foreignObject canvas").forEach(function(canvas, i) {
+    var clone = clones[i];
+    var holder = clone.closest("foreignObject");
+    var at = function(name) { return holder.getAttribute(name) || 0; };
+    var image = canvasImage(canvas, at("x"), at("y"), at("width"), at("height"));
+    // Translucent pixels show what is behind the canvas.
+    var backdrop = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    ["x", "y", "width", "height"].forEach(function(name) { backdrop.setAttribute(name, image.getAttribute(name)); });
+    backdrop.setAttribute("fill", getComputedStyle(canvas.parentNode).backgroundColor);
+    holder.parentNode.insertBefore(backdrop, holder);
+    holder.parentNode.insertBefore(image, holder);
+    clone.parentNode.style.background = "transparent";
+    clone.remove();
+  });
+}
+
+function canvasImage(canvas, x, y, width, height) {
+  var image = document.createElementNS("http://www.w3.org/2000/svg", "image");
+  image.setAttribute("x", parseFloat(x));
+  image.setAttribute("y", parseFloat(y));
+  image.setAttribute("width", parseFloat(width));
+  image.setAttribute("height", parseFloat(height));
+  image.setAttribute("preserveAspectRatio", "none");
+  image.setAttribute("href", canvas.toDataURL("image/png"));
+  return image;
 }
 
 export function svgString2Image(svgString, width, height, format, callback) {
