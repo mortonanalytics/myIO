@@ -47,7 +47,7 @@ jobs:
         with:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
-          use-public-rspm: ${{ runner.os != 'macOS' }} # P3M has no macOS rlas binary; CRAN does
+          cran: https://cran.r-project.org # cran.rstudio.com 404s its macOS index on runners
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
