@@ -33,3 +33,11 @@ export function isColorSchemeActive(chart) {
 export function resolveColor(chart, colorKeyValue, fallback) {
   return isColorSchemeActive(chart) ? chart.derived.colorDiscrete(colorKeyValue) : fallback;
 }
+
+// options.curveType: "stepAfter" for step functions and "linear" for straight
+// segments; anything else keeps the renderer's own default curve.
+export function namedCurve(curveType, defaultCurve) {
+  if (curveType === "stepAfter") return d3.curveStepAfter;
+  if (curveType === "linear") return d3.curveLinear;
+  return defaultCurve;
+}

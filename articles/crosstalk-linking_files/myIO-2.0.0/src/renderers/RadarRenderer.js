@@ -1,4 +1,5 @@
 import { easingFor, staggerDelay } from "../transitions/easing.js";
+import { namedCurve } from "../utils/responsive.js";
 
 export class RadarRenderer {
   static type = "radar";
@@ -251,13 +252,20 @@ export class RadarRenderer {
     }));
     chart.colorDiscrete = chart.derived.colorDiscrete;
 
+    var curve = namedCurve(layer.options && layer.options.curveType, d3.curveLinear);
+    var straight = curve === d3.curveLinear;
     lineGenerator = d3.line()
       .x(function(d) { return d.x; })
       .y(function(d) { return d.y; })
-      .curve(d3.curveLinearClosed);
+      .curve(straight ? d3.curveLinearClosed : curve);
+
+    // Only the linear curve has a closed form; the others return to the first point.
+    function polygonPath(points) {
+      return straight ? lineGenerator(points) : lineGenerator(points.concat(points[0])) + "Z";
+    }
 
     function centerPolygonPath(points) {
-      return lineGenerator(points.map(function(p) {
+      return polygonPath(points.map(function(p) {
         return { x: centerX, y: centerY };
       }));
     }
@@ -300,7 +308,7 @@ export class RadarRenderer {
             return { x: p.x(t), y: p.y(t) };
           });
           self._radarPoints = target;
-          return lineGenerator(pts);
+          return polygonPath(pts);
         };
       })
       .attr("fill", function(d) { return d.color; })
