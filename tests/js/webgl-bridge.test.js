@@ -276,4 +276,44 @@ describe("webgl bridge", () => {
     expect(empties).toHaveLength(1);
     expect(update).toHaveBeenLastCalledWith([]);
   });
+
+  test("hover finds the point drawn under the cursor, before and after a resize", async () => {
+    vi.useFakeTimers();
+    const chart = makeChart();
+    let plotWidth = 750;
+    chart.xScale = (v) => v * plotWidth;
+    chart.yScale = (v) => 550 - v * 550;
+    const svg = chart.dom.svg.node();
+    // The page shows the chart at half size.
+    svg.getBoundingClientRect = () => ({ left: 100, top: 10, width: chart.width / 2, height: chart.height / 2 });
+    const hits = [];
+    chart.on("rollover", (evt) => hits.push(evt.data.x));
+    const bridge = installWebGLBridge({
+      chart,
+      coordinator: {},
+      chartId: "c1",
+      markSpec: { kind: "scatter" },
+      createRenderer: () => ({ update() {}, resize() {}, destroy() {} })
+    });
+    bridge.onResult({ batches: [{ rows: [{ x: 0.2, y: 0.5 }, { x: 0.8, y: 0.5 }] }] });
+
+    const hover = (x) => {
+      svg.dispatchEvent(new MouseEvent("mousemove", {
+        clientX: 100 + (40 + x * plotWidth) / 2,
+        clientY: 10 + (20 + 275) / 2
+      }));
+      vi.advanceTimersByTime(20);
+    };
+    hover(0.8);
+    expect(hits).toEqual([0.8]);
+
+    chart.width = 450;
+    plotWidth = 400;
+    chart.emit("resize", {});
+    vi.advanceTimersByTime(150);
+    hover(0.2);
+    expect(hits).toEqual([0.8, 0.2]);
+    bridge.destroy();
+    vi.useRealTimers();
+  });
 });
