@@ -50,6 +50,24 @@ export function generatePointLabel(d, layer) {
       + String(d[mapping.high_y] != null ? d[mapping.high_y] : "");
   }
 
+  var ohlc = mappedValues(d, mapping, ["x_var", "open", "high", "low", "close"]);
+  if (ohlc) {
+    return ohlc[0] + ": open " + ohlc[1] + ", high " + ohlc[2] + ", low " + ohlc[3] + ", close " + ohlc[4];
+  }
+
+  var pair = mappedValues(d, mapping, ["x_var", "y_var", "value"])
+    || mappedValues(d, mapping, ["source", "target", "value"]);
+  if (pair) {
+    return pair[0] + ", " + pair[1] + ": " + pair[2];
+  }
+
+  var named = mappedValues(d, mapping, ["stage", "value"])
+    || mappedValues(d, mapping, ["axis", "value"])
+    || mappedValues(d, mapping, ["date", "value"]);
+  if (named) {
+    return named[0] + ": " + named[1];
+  }
+
   if (mapping.x_var && mapping.y_var && d) {
     return String(d[mapping.x_var] != null ? d[mapping.x_var] : "") + ": "
       + String(d[mapping.y_var] != null ? d[mapping.y_var] : "");
@@ -59,7 +77,26 @@ export function generatePointLabel(d, layer) {
     return String(d[mapping.category] || "") + ": " + String(d[mapping.value] || "");
   }
 
-  return "Data point";
+  var hasNameField = mapping.source || mapping.stage || mapping.axis || mapping.date;
+  var single = hasNameField ? null : mappedValues(d, mapping, ["value"]);
+  return single ? single[0] : "Data point";
+}
+
+// Null unless every key is mapped to a non-null primitive on d: renderers can
+// replace a field with an object (a sankey link's source and target nodes).
+function mappedValues(d, mapping, keys) {
+  if (!d) {
+    return null;
+  }
+  var values = [];
+  for (var i = 0; i < keys.length; i++) {
+    var value = mapping[keys[i]] ? d[mapping[keys[i]]] : null;
+    if (value == null || typeof value === "object") {
+      return null;
+    }
+    values.push(String(value));
+  }
+  return values;
 }
 
 function inferDotCount(layer, d) {

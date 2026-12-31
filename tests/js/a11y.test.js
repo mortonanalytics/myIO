@@ -2,6 +2,7 @@ import * as d3 from "d3";
 import { beforeEach, describe, expect, test } from "vitest";
 import { myIOchart } from "../../inst/htmlwidgets/myIO/src/Chart.js";
 import { registerBuiltInRenderers } from "../../inst/htmlwidgets/myIO/src/registry.js";
+import { generatePointLabel } from "../../inst/htmlwidgets/myIO/src/a11y/descriptions.js";
 
 globalThis.d3 = d3;
 globalThis.HTMLWidgets = { shinyMode: false };
@@ -79,5 +80,29 @@ describe("Accessibility", function() {
     var chart = chartWithData();
     var srOnly = document.querySelector("#chart .myIO-sr-only");
     expect(srOnly).toBeTruthy();
+  });
+});
+
+describe("generatePointLabel", function() {
+  test.each([
+    ["candlestick", { x_var: "day", open: "o", high: "h", low: "l", close: "c" }, { day: "Mon", o: 10, h: 14, l: 0, c: 12 }, "Mon: open 10, high 14, low 0, close 12"],
+    ["heatmap", { x_var: "x", y_var: "y", value: "v" }, { x: "S1", y: "T1", v: 10.5 }, "S1, T1: 10.5"],
+    ["raster", { x_var: "x", y_var: "y", value: "v" }, { x: 0, y: 1, v: 0 }, "0, 1: 0"],
+    ["sankey", { source: "s", target: "t", value: "v" }, { s: "S1", t: "T1", v: 10.5 }, "S1, T1: 10.5"],
+    ["funnel", { stage: "stage", value: "v" }, { stage: "n1", v: 10.5 }, "n1: 10.5"],
+    ["radar", { axis: "axis", value: "v" }, { axis: "n1", v: 10.5 }, "n1: 10.5"],
+    ["calendarHeatmap", { date: "date", value: "v" }, { date: "2026-01-02", v: 10.5 }, "2026-01-02: 10.5"],
+    ["histogram", { value: "v" }, { v: 10.5 }, "10.5"],
+    ["gauge", { value: "v" }, { v: 0 }, "0"]
+  ])("%s announces every mapped value", function(type, mapping, d, expected) {
+    expect(generatePointLabel(d, { type: type, mapping: mapping })).toBe(expected);
+  });
+
+  test("keeps the fallback when a mapped field is missing or an object", function() {
+    var sankey = { type: "sankey", mapping: { source: "source", target: "target", value: "value" } };
+    expect(generatePointLabel({ source: { name: "S1" }, target: { name: "T1" }, value: 3 }, sankey)).toBe("Data point");
+
+    var heatmap = { type: "heatmap", mapping: { x_var: "x", y_var: "y", value: "v" } };
+    expect(generatePointLabel({ x: "S1", y: "T1", v: null }, heatmap)).toBe("S1: T1");
   });
 });
